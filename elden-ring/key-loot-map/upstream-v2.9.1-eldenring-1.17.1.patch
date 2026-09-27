@@ -1,0 +1,149 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4a55064..db85b13 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -8,6 +8,10 @@ project( MapForGoblins
+   VERSION   "1.0.18"
+   LANGUAGES CXX RC)
+ 
++if(MSVC)
++  add_compile_options(/utf-8)
++endif()
++
+ # The VERSIONINFO resource (.rc) is preprocessed by clang-cl, which must find
+ # <winver.h> from the xwin SDK (the CXX /imsvc dirs don't apply to the RC rule).
+ if(DEFINED XWIN)
+diff --git a/src/dllmain.cpp b/src/dllmain.cpp
+index 130fdda..cdbbbcf 100644
+--- a/src/dllmain.cpp
++++ b/src/dllmain.cpp
+@@ -232,7 +232,10 @@ static void setup_mod()
+         // version bump = Steam updated the game under our pinned signatures (docs/re/patch_diff_maintenance.md).
+         std::string er_ver = goblin::er_exe_version();
+         spdlog::info("[BUILD] eldenring.exe version = {}", er_ver.empty() ? "<unknown>" : er_ver);
+-        safe_init_step(&goblin::sig::resolve_all_signatures, "AOB signature health check");
++        if (er_ver != "2.7.1.0")
++            safe_init_step(&goblin::sig::resolve_all_signatures, "AOB signature health check");
++        else
++            spdlog::warn("[SIG] Full diagnostic sweep skipped on 2.7.1.0; runtime hooks still resolve individually");
+     }
+ 
+     // Robust init wait: POLL for the WorldMapPointParam table (the real dependency
+diff --git a/src/goblin_icon_harvest.cpp b/src/goblin_icon_harvest.cpp
+index c805327..f4b7d1e 100644
+--- a/src/goblin_icon_harvest.cpp
++++ b/src/goblin_icon_harvest.cpp
+@@ -1,6 +1,7 @@
+ #include "goblin_inject.hpp"
+ #include "goblin_config.hpp"
+ #include "goblin_bench.hpp"
++#include "goblin_build_id.hpp"
+ #include "goblin_messages.hpp"
+ #include "modutils.hpp"
+ #include "re_signatures.hpp"
+@@ -2053,6 +2054,14 @@ void goblin::background_harvest_tick()
+ 
+ void goblin::install_icon_texture_probe()
+ {
++    // The 1.17.1 executable moved the inventory image enumeration functions.
++    // This subsystem still contains fixed 1.16.2 RVAs; skip all of its hooks
++    // rather than patching an unrelated function in the newer game build.
++    if (goblin::er_exe_version() == "2.7.1.0")
++    {
++        spdlog::warn("[ICONTEX] 2.7.1.0: legacy icon hooks disabled; using marker atlas fallback");
++        return;
++    }
+     // The find/enum + residency-ticker + CreateImage hooks feed the PRODUCTION native-icon paths
+     // (harvest_repo_icons → grace sprites + map_icon_rect rects), so install them whenever graces
+     // or native item icons are on — NOT only under the dev dump flag (that was the gate that left
+@@ -2295,4 +2304,3 @@ void goblin::dump_icon_textures_live()
+             g_icon_live_done = true;
+     }
+ }
+-
+diff --git a/src/goblin_overlay.cpp b/src/goblin_overlay.cpp
+index 6dcc3d1..f03dd6b 100644
+--- a/src/goblin_overlay.cpp
++++ b/src/goblin_overlay.cpp
+@@ -28,6 +28,7 @@
+ #include <backends/imgui_impl_win32.h>
+ 
+ #include "goblin_inject.hpp"   // goblin::world_map_open()
++#include "goblin_inject_shared.hpp" // orp_flag_set() — one-shot grace-menu signal
+ #include "goblin_warp.hpp"     // warp::tick_far_teleport() — far-teleport state machine (present tick)
+ #include "goblin_markers.hpp"   // goblin::markers::set_event_flag()
+ #include "goblin_worldmap_probe.hpp"   // get_live_view() for the marker prototype
+@@ -1595,6 +1596,60 @@ namespace
+             }
+         }
+ 
++        // The native Site of Grace submenu exchanges its checkbox state through
++        // private event flags. The submenu asks for a snapshot on entry, then
++        // signals after a selection. No ImGui window is opened by this path.
++        if (fg)
++        {
++            static auto s_next_grace_poll = std::chrono::steady_clock::time_point{};
++            const auto now = std::chrono::steady_clock::now();
++            if (now >= s_next_grace_poll)
++            {
++                s_next_grace_poll = now + std::chrono::milliseconds(100);
++                // Index order matches generated::Category and Install-GraceMenu.ps1.
++                constexpr int kGraceCategories[] = {-1, 4, 17, 24, 25, 26, 7, 14, 45, 15, 10};
++                constexpr uint32_t kGraceStateBase = 890900;
++                if (orp_flag_set(890991))
++                {
++                    for (int i = 0; i < static_cast<int>(std::size(kGraceCategories)); ++i)
++                    {
++                        const bool on = i == 0 ? goblin::ui::icons_enabled()
++                                               : goblin::ui::category_visible(kGraceCategories[i]);
++                        goblin::markers::set_event_flag(kGraceStateBase + i, on ? 1 : 0);
++                    }
++                    goblin::markers::set_event_flag(890991, 0);
++                    spdlog::info("[GRACE] native settings synchronized");
++                }
++                if (orp_flag_set(890992))
++                {
++                    bool changed = false;
++                    for (int i = 0; i < static_cast<int>(std::size(kGraceCategories)); ++i)
++                    {
++                        const bool on = orp_flag_set(kGraceStateBase + i);
++                        if (i == 0)
++                        {
++                            if (goblin::ui::icons_enabled() != on)
++                            {
++                                goblin::ui::set_icons_enabled(on);
++                                changed = true;
++                            }
++                        }
++                        else if (goblin::ui::category_visible(kGraceCategories[i]) != on)
++                        {
++                            goblin::ui::set_category_visible(kGraceCategories[i], on);
++                            changed = true;
++                        }
++                    }
++                    if (changed)
++                    {
++                        persist_settings();
++                        spdlog::info("[GRACE] native map settings changed and saved");
++                    }
++                    goblin::markers::set_event_flag(890992, 0);
++                }
++            }
++        }
++
+         {
+             // [FOCUSDIAG] log the rising edge (menu reappearing after alt-tab back) with the
+             // exact io state at the frame it happens, to correlate against the WM_SETFOCUS log
+diff --git a/src/overlay_panel/panel_internal.hpp b/src/overlay_panel/panel_internal.hpp
+index 35146b5..e922454 100644
+--- a/src/overlay_panel/panel_internal.hpp
++++ b/src/overlay_panel/panel_internal.hpp
+@@ -14,7 +14,7 @@
+ #include <string>
+ #include <vector>
+ 
+-namespace goblin::worldmap { class MarkerLayer; }
++namespace goblin::worldmap { struct MarkerLayer; }
+ 
+ namespace goblin::overlay
+ {

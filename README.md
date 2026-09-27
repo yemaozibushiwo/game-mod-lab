@@ -1,0 +1,43 @@
+# FromSoftware Mod Lab
+
+本仓库保存我们为《只狼》和《艾尔登法环》制作的五个本机模组：源码、构建脚本、配置样例、编译产物，以及实际排错得到的结论。它是私人模组实验库，不包含游戏文件、存档、日志或第三方模组安装包。
+
+| 游戏 | 模组 | 效果 | 文件 |
+| --- | --- | --- | --- |
+| 只狼 1.06 | GourdHealth | 坐佛或符合条件的回生时，把实际可用葫芦治疗量转为最大和当前生命值 | `sekiro/GourdHealth.cpp` |
+| 只狼 1.06 | GourdHealthHUD | 缩短转换后的玩家血条外观，保留真实血量与受伤比例 | `sekiro/GourdHealthHUD.cpp` |
+| 只狼 1.06 | InfiniteGoods | 指定消耗品持有至少 1 个时使用不减数量 | `sekiro/InfiniteGoods.cpp` |
+| 只狼 1.06 | InfiniteBuffs | 指定限时消耗品增益改为无限持续 | `sekiro/InfiniteBuffs.cpp` |
+| 艾尔登法环（指定 EXE 版本） | CrimsonPool 0.1.4 | 按红瓶的实际治疗量转换生命值，并维护血条显示 | `elden-ring/CrimsonPool.cpp` |
+
+## 目录
+
+- [`docs/field-notes.md`](docs/field-notes.md)：需求、计算方式、关键错误与验证边界。
+- [`sekiro/`](sekiro/) 与 [`elden-ring/`](elden-ring/)：源码、构建脚本、配置样例。
+- [`third_party/MinHook/`](third_party/MinHook/)：所用的 MinHook 源码与原许可证。
+- [`dist/`](dist/)：从仓库源码重新编译的 Windows x64 二进制文件。`dist/SHA256SUMS.txt` 列出校验值。
+
+## 构建
+
+在装有 Visual Studio C++ x64 工具链的 Windows 上执行：
+
+```bat
+sekiro\build.cmd
+elden-ring\build.cmd
+```
+
+脚本使用现有 `cl`，或通过 `vswhere` 找到 Visual Studio；中间文件写入忽略的 `build/`，产物写入 `dist/`。只狼构建先运行 11 项纯算术检查。源码和二进制只对代码中校验过的游戏版本有效；游戏更新后应先重新核对结构、偏移及函数签名。
+
+## 安装与停用
+
+安装前正常退出游戏并备份对应存档。只狼需要已有的 ASI Loader：把 `dist/sekiro/*.asi` 和相应的 `.ini.example`（去掉 `.example`）放到游戏根目录。各模组可在 INI 中设 `Enabled=0` 停用；完全卸载时退出游戏，再移走相应 ASI。GourdHealth 的已兑换葫芦会在下一次坐佛时由游戏补满。InfiniteGoods 和 InfiniteBuffs 的作用对象及例外见[现场笔记](docs/field-notes.md)。
+
+法环的本机环境使用 Mod Engine 2 的 `launchmod_eldenring.bat`，同时由已有的 EldenModLoader 加载 `Game/mods/CrimsonPool.dll`。把 `dist/elden-ring/CrimsonPool.dll` 放入该 `mods` 目录，`CrimsonPool.ini.example` 去掉 `.example` 后放入 `Game/`，并通过上述脚本启动。`CrimsonPoolState.ini` 是运行时按角色记录转换额的本机状态文件，不应加入 Git；若迁移存档，需要一并迁移这个状态文件。现有本机安装另有 AutoRecovery，已将其中的 HP 自动恢复关闭，以免与转换效果冲突。
+
+`Enabled=0` 会在游戏运行时撤销扩容。若游戏已移除数量为零的红瓶背包条目，插件无法当场补出该条目；之后坐赐福由游戏正常补瓶。更换 DLL 前先退出游戏；不要在载入存档期间强制结束进程。
+
+## 已验证范围
+
+只狼葫芦转换的算术检查及一次实际坐佛、受伤、重复坐佛与读档已有记录。只狼消耗品两个插件通过编译、参数表与目标行检查；仓库不把未完成的逐项游戏内验证写成已通过。法环 0.1.4 版已在本机通过指定启动脚本加载；红瓶条目消失后，实时读取到当前 HP、最大 HP 和 UI 使用的第二最大 HP 均为 `11724`。这些是特定存档与特定游戏版本的结果，详见[现场笔记](docs/field-notes.md)。
+
+仓库中的 `dist/` 是迁入仓库后重新编译的产物；与此前游戏目录中的部署文件哈希不同，尚未逐个在游戏里重新安装验证。

@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "outputSha256": "98AAF5E707B386AEA2A9FFFD83F0444A9106701F4C96B69C6738CCADAE40ACFF",
+  "hookRva": "0208AD90",
+  "gameVersion": "1.17.1",
+  "imageSize": "05E0DA00",
+  "gameplayVerified": false,
+  "archiveSha256": "9A5E4899D98224677753130AE9CD44E454F2B58CB5DFCE8782B043304BC17FE8",
+  "goods": [
+    8185,
+    2008033
+  ],
+  "peTimestamp": "6A96B418",
+  "nativeDetourTestsPassed": true,
+  "coreTestsPassed": true,
+  "liveSignaturesMatched": true,
+  "currentRennalaScriptVerified": true,
+  "managerRegressionPassed": true,
+  "installedFixtureChecks": 88
+}

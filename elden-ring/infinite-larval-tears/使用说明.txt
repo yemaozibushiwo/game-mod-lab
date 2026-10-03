@@ -1,0 +1,25 @@
+泪滴幼体无限使用 0.1.0
+
+至少持有 1 个泪滴幼体时，在蕾娜菈处「重新诞生」不扣数量。
+兼容原版和 DLC 泪滴幼体；柏克任务交付仍正常消耗。
+
+安装：
+1. 需要已经安装 Elden Mod Loader，并用离线模组启动方式运行游戏。
+2. 将 InfiniteLarvalTears.dll 复制到 ELDEN RING\Game\mods。
+3. 重启游戏。通过既有加载器启动，无需其他模组或参数补丁。
+
+只复制 DLL 即可，默认开启。INI 文件是可选的：
+将 InfiniteLarvalTears.ini.example 改名为 InfiniteLarvalTears.ini，放在 DLL 旁。
+将 [InfiniteLarvalTears] 下的 Enabled 改为 0 可停用，1 为开启。
+
+支持已核验的艾尔登法环 1.17.1 Windows x64 EXE：
+PE 时间戳 6A96B418，镜像大小 05E0DA00。
+不匹配的 EXE 或钩子位置不会修改游戏。
+加载状态记录在 DLL 旁的 InfiniteLarvalTears.log。
+
+卸载：退出游戏，再删除 InfiniteLarvalTears.dll。
+不修改参数包、对话文件或存档文件，不凭空增加泪滴幼体。
+构建、当前脚本和机器码校验通过；游戏内连续洗点尚待实际确认。
+
+DLL 已内置所需的 C++ 运行库和 MinHook，不需要复制额外依赖 DLL。
+附 LICENSE-MinHook.txt 是所用 MinHook 的原许可证。

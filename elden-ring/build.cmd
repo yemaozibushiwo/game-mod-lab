@@ -33,6 +33,8 @@ if errorlevel 1 goto :fail
 link /nologo /DLL /OUT:"%OUT%\GreatRuneAlways.dll" GreatRuneAlways.obj
 if errorlevel 1 goto :fail
 popd
+call "%~dp0infinite-larval-tears\build.cmd"
+if errorlevel 1 exit /b 1
 exit /b 0
 :fail
 popd

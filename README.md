@@ -10,6 +10,7 @@
 | 只狼 1.06 | InfiniteBuffs | 指定限时消耗品增益改为无限持续 | `sekiro/InfiniteBuffs.cpp` |
 | 艾尔登法环（指定 EXE 版本） | CrimsonPool 0.1.4 | 按红瓶的实际治疗量转换生命值，并维护血条显示 | `elden-ring/CrimsonPool.cpp` |
 | 艾尔登法环（指定 EXE 版本） | InfiniteFP | 施法时不减少 FP | `elden-ring/InfiniteFP.cpp` |
+| 艾尔登法环 1.17.1 | 泪滴幼体无限使用 | 至少持有一个时，蕾娜菈重新诞生不扣数量；兼容原版与 DLC 幼体，独立 DLL | `elden-ring/infinite-larval-tears/README.md` |
 | 艾尔登法环 1.17.1 | KeyLootMap | 在地图标记尚未拾取的关键道具，支持总开关和分类开关 | `elden-ring/key-loot-map/README.md` |
 | 艾尔登法环 1.17.1 | GreatRuneAlways / RuneWallQol | 自动激活装备的大卢恩；未打开的隐藏墙增加发光提示 | `elden-ring/rune-wall-qol/README.md` |
 | 艾尔登法环 1.17.1 | 未竟篇章：下一步 | 34 条已发现的任务线显示后续地点、行动和条件，保留历史记录 | `elden-ring/quest-next/README.md` |

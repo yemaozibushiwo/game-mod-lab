@@ -1,0 +1,3 @@
+[InfiniteLarvalTears]
+; Optional: the DLL is enabled without an INI file.
+Enabled=1

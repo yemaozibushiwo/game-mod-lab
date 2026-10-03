@@ -1,0 +1,21 @@
+{
+  "peTimestamp": "6A96B418",
+  "supportedMaterials": "Smithing Stone 1-8, Somber Smithing Stone 1-9; Twin Maiden bell-unlocked infinite-stock rows only",
+  "gameValidation": {
+    "insufficientRunes": false,
+    "loaded": true,
+    "cancellation": true,
+    "reinforcement": true,
+    "lockedBell": false,
+    "preview": true,
+    "detailConfirmation": true
+  },
+  "sizeOfImage": "05E0DA00",
+  "quoteChecks": 16,
+  "nativeStructureReadOnlyVerified": true,
+  "outputSha256": "1C67F7B6FFE00D6907A5AF4C8EBC4023DB63347FEE42116C093FD2A7655C9C3C",
+  "version": "0.2.0",
+  "installedBackup": "D:\\EldenRing-Save-Recovery\\2026-10-03-093452-before-auto-smith-stones",
+  "priorVersionEvidence": "0.1.0: HRR confirmed UI total 6713=713+6000. Native payments 1038=238+4*200, 2740=340+6*400, 7846=646+6*1200, 3680=680+2*1500. 0.2.0 popup still unverified.",
+  "userValidation": "2026-10-03: user reported 正常了 after testing complete text, cancel, and both native confirmations. Native payment deltas matched combined quotes in multiple upgrades."
+}

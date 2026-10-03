@@ -11,6 +11,10 @@
 | 艾尔登法环（指定 EXE 版本） | CrimsonPool 0.1.4 | 按红瓶的实际治疗量转换生命值，并维护血条显示 | `elden-ring/CrimsonPool.cpp` |
 | 艾尔登法环（指定 EXE 版本） | InfiniteFP | 施法时不减少 FP | `elden-ring/InfiniteFP.cpp` |
 | 艾尔登法环 1.17.1 | KeyLootMap | 在地图标记尚未拾取的关键道具，支持总开关和分类开关 | `elden-ring/key-loot-map/README.md` |
+| 艾尔登法环 1.17.1 | GreatRuneAlways / RuneWallQol | 自动激活装备的大卢恩；未打开的隐藏墙增加发光提示 | `elden-ring/rune-wall-qol/README.md` |
+| 艾尔登法环 1.17.1 | 未竟篇章：下一步 | 34 条已发现的任务线显示后续地点、行动和条件，保留历史记录 | `elden-ring/quest-next/README.md` |
+| 艾尔登法环 1.17.1 | 人物无限多段跳 | 0.2.0 按原跳跃键在空中重复起跳，人物步行与手柄实测通过 | `elden-ring/player-air-jump/README.md` |
+| 艾尔登法环 1.17.1 | 强化自动补购锻造石 | 0.2.0 缺少石头时显示补购与强化费用，额外确认后按缺口付费；原生强化实测通过 | `elden-ring/auto-smith-stones/README.md` |
 
 ## 目录
 

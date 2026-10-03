@@ -28,6 +28,10 @@ cl /nologo /std:c++20 /EHsc /O2 /c /I "%MH%\include" "%~dp0InfiniteFP.cpp"
 if errorlevel 1 goto :fail
 link /nologo /DLL /OUT:"%OUT%\InfiniteFP.dll" InfiniteFP.obj buffer.obj hook.obj trampoline.obj hde64.obj
 if errorlevel 1 goto :fail
+cl /nologo /std:c++20 /EHsc /O2 /c "%~dp0GreatRuneAlways.cpp"
+if errorlevel 1 goto :fail
+link /nologo /DLL /OUT:"%OUT%\GreatRuneAlways.dll" GreatRuneAlways.obj
+if errorlevel 1 goto :fail
 popd
 exit /b 0
 :fail

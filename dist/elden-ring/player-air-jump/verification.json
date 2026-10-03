@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "gameVersion": "1.17.1",
+  "originalHksSha256": "bb8e5e9df8e73182c029c507fb0a01c2f9ac8f31ab9e5c26675ab5084927cdca",
+  "decompiledSha256": "c99912ece63bd76742eeb3b8f94430383f0267861409f626596768f9e155cc92",
+  "outputSha256": "052235537d41a46e6d9222f1dd6cd040edf2351c0c16ea6982f6ee3f86d1899f",
+  "patchedFunctions": [
+    "Update",
+    "Act_Jump",
+    "FallCommonFunction"
+  ],
+  "inputSource": "native ActionDuration (1108), release/press edge",
+  "realGameValidation": "2026-10-02: user confirmed every repeated controller jump press lifts the on-foot character again; 0.1.0 had failed",
+  "nativeJumpActionPreserved": true,
+  "horseFunctionsUnchanged": true,
+  "otherOriginalSourceUnchanged": true
+}

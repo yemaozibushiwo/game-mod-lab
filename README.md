@@ -4,6 +4,20 @@
 
 | 游戏 | 模组 | 效果 | 文件 |
 | --- | --- | --- | --- |
+| 丝之歌（本机程序集核验） | 自动吸取掉落物 | 无需装备胸针，当前场景内已掉落的念珠、甲壳碎片自动吸向角色；需重启后实测 | `silksong/auto-loot/README.md` |
+| 丝之歌（本机程序集核验） | 死亡保留念珠 | 死亡不扣钱包念珠，新丝茧不重复发钱；需重启后实测 | `silksong/death-keep-rosaries/README.md` |
+| 丝之歌（本机程序集核验） | Boss 血条 | 下方显示实时生命值、百分比及平滑血条；共享生命池合并，需重启后实测 | `silksong/boss-health-bar/README.md` |
+| 丝之歌（本机程序集核验） | 罗盘常驻 | 无需装备罗盘，地图常驻显示角色位置；需重启后实测 | `silksong/always-compass/README.md` |
+| 丝之歌（本机程序集核验） | 普通敌人和环境最多 1 血 | 普通敌人、环境多血伤害限制为 1，已识别 Boss 保留原伤害；需实际受击验证 | `silksong/normal-enemy-one-mask/README.md` |
+| 丝之歌（用户确认目前正常） | 地图长椅传送 | 已替换为 Nexus Bonfire Teleport 1.0.5，连续传送及菜单操作已检查 | `silksong/nexus-map-mods/README.md` |
+| 丝之歌（原版插件已加载） | 羽毛笔实时更新 | 已替换为 Nexus Better Map 1.0.2，开地图前刷新，不自动解锁区域地图；待实际验证 | `silksong/nexus-map-mods/README.md` |
+| 丝之歌（原版插件已加载） | Boss 门口复活 | Nexus RebirthAnywhere 1.0.7，死亡回场景入口，F8 可指定门口位置；待实际死亡验证 | `silksong/boss-door-respawn/README.md` |
+| 丝之歌（本机接口已核验） | 商店一折 | 念珠／甲壳商品价格为原价 10%，向上取整，显示与扣款同步 | `silksong/shop-discount/README.md` |
+| 丝之歌（本机接口已核验） | 骰子必胜 | 朝圣者骰子游戏每次结算玩家获胜，保留原生动画与奖励；已安装，未启动游戏 | `silksong/dice-always-win/README.md` |
+| 丝之歌（本机接口已核验） | 路牌说明 | 暂停时 F7 / 手柄 Y 打开 20 个原生图案的中文图鉴，LB / RB 翻页；已安装，未启动游戏 | `silksong/sign-guide/README.md` |
+| 丝之歌（本机接口已核验） | 随处换装备 | 无需坐长椅即可在原生背包更换工具、丝技能和纹章；已安装，未启动游戏 | `silksong/equip-anywhere/README.md` |
+| 丝之歌（本机接口已核验） | 物品详细说明 | 全部 66 种工具／丝技能的伤害、消耗与条件；增加纹章、收藏品、材料图鉴及商店参数；0.2.0 已离线核验，未启动游戏 | `silksong/item-details/README.md` |
+| 丝之歌（本机程序集核验） | 甲壳携带无上限 | 解除甲壳袋容量，保留原生拾取与消费；需重启实测 | `silksong/unlimited-shell-shards/README.md` |
 | 只狼 1.06 | GourdHealth | 坐佛或符合条件的回生时，把实际可用葫芦治疗量转为最大和当前生命值 | `sekiro/GourdHealth.cpp` |
 | 只狼 1.06 | GourdHealthHUD | 缩短转换后的玩家血条外观，保留真实血量与受伤比例 | `sekiro/GourdHealthHUD.cpp` |
 | 只狼 1.06 | InfiniteGoods | 指定消耗品持有至少 1 个时使用不减数量 | `sekiro/InfiniteGoods.cpp` |
@@ -18,6 +32,8 @@
 | 艾尔登法环 1.17.1 | 强化自动补购锻造石 | 0.2.0 缺少石头时显示补购与强化费用，额外确认后按缺口付费；原生强化实测通过 | `elden-ring/auto-smith-stones/README.md` |
 
 ## 目录
+
+- [`预览与配置.cmd`](预览与配置.cmd)：模组总览的独立入口；查看两款游戏的功能和实际安装状态，在游戏关闭时统一配置开关。构建、桌面入口和资源登记见 [`mod-manager/README.md`](mod-manager/README.md)。
 
 - [`docs/field-notes.md`](docs/field-notes.md)：需求、计算方式、关键错误与验证边界。
 - [`sekiro/`](sekiro/) 与 [`elden-ring/`](elden-ring/)：源码、构建脚本、配置样例。

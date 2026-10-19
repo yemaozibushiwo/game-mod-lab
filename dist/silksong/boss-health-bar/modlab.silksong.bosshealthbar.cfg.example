@@ -1,0 +1,13 @@
+[General]
+Enabled = true
+
+[Display]
+# 显示当前 / 最大血量以及剩余百分比。
+ShowNumbers = true
+# 1920x1080 下的宽度和底部距离，随分辨率缩放。
+Width = 640
+BottomMargin = 76
+
+[Detection]
+# 可手动补充 Boss 游戏对象名称，以分号分隔。需要精确名称。
+AdditionalBossNames =

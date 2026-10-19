@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "date": "2026-10-08 21:49:57",
+  "inventory_crest_call_sites": 5,
+  "game_started": false,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "sha256": "6e9d7ed9b6fa435d87104af2adcfe8cae355a8b4a1cfa54fb7f15426ec3994eb",
+  "installed_sha256": "6e9d7ed9b6fa435d87104af2adcfe8cae355a8b4a1cfa54fb7f15426ec3994eb",
+  "runtime_validation": "Not performed: game not launched"
+}

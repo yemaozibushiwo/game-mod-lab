@@ -1,6 +1,16 @@
 {
   "irina": [
     {
+      "when": "esd_get_flag(3403)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1045349207)",
+      "reason": "艾德格死亡；伊蕾娜与艾德格的这段任务无后续。t311006000 的死亡状态为 3403。"
+    },
+    {
       "when": "esd_get_flag(1045349252)",
       "message": 88010001,
       "text": "艾德格已与你敌对。当前战斗结束后，可到利耶尼亚西岸的复仇者的破屋查看入侵事件；若他已死亡，这段任务结束。",
@@ -54,6 +64,16 @@
     }
   ],
   "roderika": [
+    {
+      "when": "esd_get_flag(3708)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_or(esd_get_flag(1041389406), esd_get_flag(1041382735)), esd_get_flag(11109255))",
+      "reason": "已成为调灵师；常驻商店功能不是新的任务步骤。"
+    },
     {
       "when": "esd_get_flag(3708)",
       "message": 88020001,
@@ -134,6 +154,16 @@
     }
   ],
   "sellen": [
+    {
+      "when": "esd_or(esd_get_flag(3469), esd_get_flag(3463))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1044369227)",
+      "reason": "魔法师球结局或死亡终止瑟濂本人任务；不将地面掉落或其他 NPC 的收尾作为下一次会面。"
+    },
     {
       "when": "esd_get_flag(3463)",
       "message": 88030001,
@@ -254,6 +284,16 @@
   ],
   "kenneth": [
     {
+      "when": "esd_or(esd_and(esd_get_flag(3587), esd_get_flag(4229)), esd_get_flag(3583))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1045389205)",
+      "reason": "已到葛瑞克王座厅或死亡。涅斐丽自己的奖励仍由她的任务判断。"
+    },
+    {
       "when": "esd_get_flag(3583)",
       "message": 88040001,
       "text": "肯尼斯已死，不会再出现。他参与的后续对话不可继续；涅斐丽的任务仍需另行检查。",
@@ -333,6 +373,16 @@
     }
   ],
   "boc": [
+    {
+      "when": "esd_or(esd_get_flag(1039409259), esd_or(esd_get_flag(11109315), esd_get_flag(3943)))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1043379355)",
+      "reason": "已接受外貌、重生结局收尾或死亡；交出泪滴幼体的 11109808 阶段仍保留。"
+    },
     {
       "when": "esd_get_flag(3943)",
       "message": 88050001,
@@ -439,6 +489,16 @@
     }
   ],
   "blaidd": [
+    {
+      "when": "esd_get_flag(3603)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1042369320), esd_get_flag(1042369328))",
+      "reason": "半狼死亡；不再显示去找伊吉或继续菈妮作为半狼的下一步。"
+    },
     {
       "when": "esd_and(esd_get_flag(1034509406), esd_not(esd_get_flag(3603)))",
       "message": 88060001,
@@ -560,6 +620,16 @@
   "thops": [
     {
       "when": "esd_get_flag(3803)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1039399215)",
+      "reason": "死亡后无新会面；刚交钥匙、尚未迁往学院时不隐藏。"
+    },
+    {
+      "when": "esd_get_flag(3803)",
       "message": 88070001,
       "text": "托普斯已死。若曾交给他学院辉石钥匙，可到校舍内的教室赐福附近室外课桌旁查看掉落物；否则查看他死亡处。",
       "label": "记录 99",
@@ -599,6 +669,16 @@
     }
   ],
   "patches": [
+    {
+      "when": "esd_or(esd_get_flag(31009275), esd_get_flag(3683))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(31009206), esd_get_flag(16009357))",
+      "reason": "返回蒙流洞窟的最后对话或死亡；官邸报酬和日荫城阶段不能视为结束。最后对话来自 t309003100_x51。"
+    },
     {
       "when": "esd_get_flag(3683)",
       "message": 88080001,
@@ -731,6 +811,16 @@
     }
   ],
   "ranni": [
+    {
+      "when": "esd_get_flag(1034509406)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1034509410), esd_get_flag(1034509431))",
+      "reason": "月光祭坛个人任务完成。最终结局召唤符不再作为 NPC 的下一步。赎罪可恢复的敌对状态不作为终止。"
+    },
     {
       "when": "esd_get_flag(1034502742)",
       "message": 88090001,
@@ -917,6 +1007,16 @@
   "rya": [
     {
       "when": "esd_get_flag(3429)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1037429209)",
+      "reason": "菈雅离去或死亡的终态；给予遗忘秘药的 16009327 阶段仍需回访。"
+    },
+    {
+      "when": "esd_get_flag(3429)",
       "message": 88100001,
       "text": "菈雅已死，查看死亡处的物品。她不会再出现；这一轮不能继续她离开官邸的分支。",
       "label": "记录 99",
@@ -1100,6 +1200,16 @@
   ],
   "gowry": [
     {
+      "when": "esd_or(esd_get_flag(1050389234), esd_or(esd_get_flag(1050389235), esd_and(esd_get_flag(4163), esd_or(esd_get_flag(4169), esd_get_flag(4170)))))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1050389205)",
+      "reason": "米莉森结局后的格威对话已记录，或结局后格威死亡。t349006000 的临时死亡 4163 在早期可以复活，不能单独作为终点。不使用菈雅 3429 或伊吉 3763 标记。"
+    },
+    {
       "when": "esd_get_flag(1050389235)",
       "message": 88110001,
       "text": "米莉森已被杀死。回瑟利亚镇南方的格威破屋听完剩余对话。这一轮无法再推进米莉森的援助分支。",
@@ -1233,6 +1343,16 @@
   "d": [
     {
       "when": "esd_get_flag(12039005)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1044399206), esd_and(esd_get_flag(1051439205), esd_get_flag(11109617)))",
+      "reason": "弟弟在死王子宝座的最终记录；D 本人先死亡仍有弟弟和孪生套装步骤，不能直接隐藏。"
+    },
+    {
+      "when": "esd_get_flag(12039005)",
       "message": 88120001,
       "text": "D兄弟的故事已收尾。重载深根底层死王子宝座区域，在菲雅所在处查看遗留装备。",
       "label": "记录 7",
@@ -1324,6 +1444,16 @@
     }
   ],
   "gurranq": [
+    {
+      "when": "esd_or(esd_get_flag(1051432709), esd_get_flag(3643))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_and(esd_get_flag(1051439205), esd_get_flag(11109617))",
+      "reason": "t202006000_x15 在最终物品批次 102310 发放后写入 1051432709；仅九死根计数不足以证明最后奖励已经交付。死亡也终止。"
+    },
     {
       "when": "esd_get_flag_value(1051439230, 9, 1)",
       "message": 88130001,
@@ -1470,6 +1600,16 @@
   ],
   "diallos": [
     {
+      "when": "esd_or(esd_get_flag(1039449285), esd_get_flag(3443))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(11109406)",
+      "reason": "壶村结局或死亡；小壶后续由自己的任务显示。"
+    },
+    {
       "when": "esd_get_flag(3443)",
       "message": 88140001,
       "text": "狄亚罗斯已死。他不会再出现；若死亡发生在壶村，重载后查看遗留物并找小壶交谈。",
@@ -1588,6 +1728,16 @@
     }
   ],
   "seluvis": [
+    {
+      "when": "esd_get_flag(1034509302)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1034509312)",
+      "reason": "塞尔维斯死亡，琥珀计划无法继续；菈妮与傀儡商店不成为其新任务步骤。"
+    },
     {
       "when": "esd_get_flag(1034509302)",
       "message": 88150001,
@@ -1734,6 +1884,16 @@
   ],
   "dungeater": [
     {
+      "when": "esd_or(esd_compare_inventory(8184, 1, 1), esd_get_flag(4243))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(11109955)",
+      "reason": "取得忌讳诅咒的修复卢恩或食粪者死亡。4243 由本机任务 ESD 使用，不使用上游误复制的塞尔维斯死亡标记。"
+    },
+    {
       "when": "esd_get_flag(1034509302)",
       "message": 88160001,
       "text": "食粪者已死。查看王城地下牢房里的物品；如果已经拿到忌讳诅咒的修复卢恩，最终可以选择对应结局，否则这一轮无法继续他的诅咒任务。",
@@ -1826,6 +1986,16 @@
     }
   ],
   "rogier": [
+    {
+      "when": "esd_get_flag(3903)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(10009617), esd_or(esd_get_flag(10009616), esd_get_flag(10009619)))",
+      "reason": "死亡后任务无新会面；尚在沉睡阶段时保留。"
+    },
     {
       "when": "esd_get_flag(3903)",
       "message": 88170001,
@@ -1972,6 +2142,16 @@
   ],
   "nepheli": [
     {
+      "when": "esd_or(esd_get_flag(10009716), esd_get_flag(4223))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(10009706), esd_get_flag(11109905))",
+      "reason": "t334001000 发放王座厅奖励后写入 10009716，或死亡。只到王座厅而未领奖时保留。"
+    },
+    {
       "when": "esd_get_flag(4223)",
       "message": 88180001,
       "text": "涅斐丽已死或已进入无法继续的结局，不会再迁往王座厅。若曾给她塞尔维斯药水，可检查塞尔维斯的傀儡相关物品。",
@@ -2092,6 +2272,16 @@
   "hyetta": [
     {
       "when": "esd_get_flag(3383)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1039409205)",
+      "reason": "海妲死亡；三指门开启本身不能作为她的完成条件。"
+    },
+    {
+      "when": "esd_get_flag(3383)",
       "message": 88190001,
       "text": "海妲已死。若完成三指阶段，可到王城地下癫火封印附近查看留下的癫火圣印记；这一轮不会再有新的会面。",
       "label": "记录 99",
@@ -2196,6 +2386,16 @@
     }
   ],
   "alexander": [
+    {
+      "when": "esd_or(esd_get_flag(13009257), esd_or(esd_get_flag(13009260), esd_get_flag(13009256)))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1043399306), esd_or(esd_get_flag(1051369255), esd_get_flag(1051369265)))",
+      "reason": "最终决斗结束或提前死亡；交内容物属于小壶的任务。"
+    },
     {
       "when": "esd_or(esd_get_flag(13009260), esd_get_flag(13009256))",
       "message": 88200001,
@@ -2316,6 +2516,16 @@
   ],
   "yura": [
     {
+      "when": "esd_or(esd_get_flag(3623), esd_get_flag(1049539209))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1043379260)",
+      "reason": "尤拉死亡或已会见占用其身体的夏玻利利；其他人物的癫火路线不是尤拉新步骤。"
+    },
+    {
       "when": "esd_get_flag(3623)",
       "message": 88210001,
       "text": "尤拉已死。查看他的死亡地点或第二玛莉卡教堂的长牙；他的后续协助战斗可能无法继续。到达山顶后还可在萨米尔废墟遇见占据其身体的夏玻利利。",
@@ -2408,6 +2618,16 @@
     }
   ],
   "fia": [
+    {
+      "when": "esd_or(esd_compare_inventory(8183, 1, 1), esd_get_flag(4123))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(11109008)",
+      "reason": "已取得死王子的修复卢恩或菲雅死亡；仅菲雅睡着或击败死龙时仍保留。t322001203 使用死亡标记 4123。"
+    },
     {
       "when": "esd_compare_inventory(8183, 1, 0)",
       "message": 88220001,
@@ -2502,6 +2722,16 @@
   ],
   "varre": [
     {
+      "when": "esd_or(esd_get_flag(12059165), esd_get_flag(3183))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1042369206)",
+      "reason": "最后会面结束或死亡；挑战蒙格不是新的梵雷会面。"
+    },
+    {
       "when": "esd_get_flag(3183)",
       "message": 88230001,
       "text": "梵雷已死，不会再出现。若已取得纯血骑士勋章，仍可用它前往蒙格温王朝；否则需要化圣雪原的另一条入口。",
@@ -2594,6 +2824,16 @@
     }
   ],
   "millicent": [
+    {
+      "when": "esd_or(esd_compare_inventory(2190, 1, 1), esd_and(esd_get_flag(4183), esd_not(esd_get_flag(15009210))))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1050389258), esd_get_flag(1038519256))",
+      "reason": "援助分支已取得米凯拉的针，或非援助分支死亡。援助完成但尚有金针转化时保留。"
+    },
     {
       "when": "esd_get_flag(15009210)",
       "message": 88240001,
@@ -2714,6 +2954,16 @@
   ],
   "jarbairn": [
     {
+      "when": "esd_or(esd_get_flag(1039449291), esd_get_flag(3823))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1039449255), esd_get_flag(1039449256))",
+      "reason": "t226006000_x53 最后的告别对话写入 1039449291，或死亡；刚交内容物的 1039449289 仍有告别。"
+    },
+    {
       "when": "esd_get_flag(3823)",
       "message": 88250001,
       "text": "小壶已死，不会再开始旅行，这一轮不能继续交付亚历山大内容物的任务。",
@@ -2780,6 +3030,16 @@
     }
   ],
   "corhyn": [
+    {
+      "when": "esd_or(esd_compare_inventory(8182, 1, 1), esd_and(esd_get_flag(4203), esd_not(esd_get_flag(11009555))))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(11109855)",
+      "reason": "完美律法卢恩已取得；柯林提前死且未揭示雕像秘密时中断。已揭示秘密则保留金面具后续。"
+    },
     {
       "when": "esd_and(esd_get_flag(4203), esd_get_flag(11009555))",
       "message": 88260001,
@@ -2939,6 +3199,16 @@
   ],
   "latenna": [
     {
+      "when": "esd_or(esd_get_flag(1047589206), esd_get_flag(4103))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(1035429209)",
+      "reason": "离教废屋最终奖励对话完成或未接受请求便死亡。"
+    },
+    {
       "when": "esd_get_flag(4103)",
       "message": 88270001,
       "text": "勒缇娜已死。查看眠狼的破屋是否留下骨灰；若错过接受她的请求，后续对话可能无法继续。",
@@ -3005,6 +3275,16 @@
     }
   ],
   "bernahl": [
+    {
+      "when": "esd_get_flag(3883)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(1042382713), esd_or(esd_get_flag(16009455), esd_get_flag(16009456)))",
+      "reason": "贝纳尔死亡后不会继续委托或入侵，不再显示物品用途作为下一步。"
+    },
     {
       "when": "esd_and(esd_get_flag(3883), esd_compare_inventory(2080, 1))",
       "message": 88280001,
@@ -3124,6 +3404,16 @@
     }
   ],
   "ansbach": [
+    {
+      "when": "esd_or(esd_get_flag(20010800), esd_and(esd_get_flag(4403), esd_get_flag(4423)))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(2046429355), esd_get_flag(2045429206))",
+      "reason": "DLC 最终拉达恩战结束，或合并任务中的安帕赫与弗蕾亚都死亡。只死其中一人仍保留另一条线。"
+    },
     {
       "when": "esd_get_flag(20019211)",
       "message": 88290001,
@@ -3309,6 +3599,16 @@
   ],
   "hornsent": [
     {
+      "when": "esd_get_flag(4443)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_or(esd_get_flag(2048459278), esd_and(esd_get_flag(2046429210), esd_and(esd_not(esd_get_flag(2048459278)), esd_not(esd_get_flag(21019205)))))",
+      "reason": "角人死亡终止；梅瑟莫战后对话并非终点，仍可能在劳弗入侵或参加混战。"
+    },
+    {
       "when": "esd_get_flag(21019207)",
       "message": 88310001,
       "text": "如果对战梅瑟莫时召唤过角人，并听完战后对话，他会在劳弗古遗迹花蕾教堂正门附近阶梯顶部入侵。若未走这个分支，他可能在艾尼尔·伊利姆的角色混战中成为敌人；若已被杀，则不会再出现。",
@@ -3376,6 +3676,16 @@
   ],
   "queelign": [
     {
+      "when": "esd_or(esd_get_flag(21009210), esd_get_flag(21009211))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(21009212)",
+      "reason": "已选择其中一种覆眼膜，两个结局互斥且不再迁移。"
+    },
+    {
       "when": "esd_get_flag(21009211)",
       "message": 88320001,
       "text": "已给予黑暗覆眼膜。查看祈祷室的昆兰大剑；任务结束，他不会再迁移。",
@@ -3416,6 +3726,16 @@
     }
   ],
   "ymir": [
+    {
+      "when": "esd_or(esd_get_flag(2051459748), esd_get_flag(2051459740))",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(2051459220)",
+      "reason": "约兰黑暗分支最终对话完成，或 t412006100_x38 的安娜合体标记 2051459740。只击败尤弥尔、只选择覆眼膜时仍保留约兰后续。"
+    },
     {
       "when": "esd_get_flag(2051459744)",
       "message": 88330001,
@@ -3523,6 +3843,16 @@
   ],
   "igon": [
     {
+      "when": "esd_get_flag(2054390800)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(2048429208)",
+      "reason": "贝勒战结束；埃贡在山路的最后对话 2054399208 发生在召唤战斗之前，不作为结束。"
+    },
+    {
       "when": "esd_get_flag(2054399208)",
       "message": 88340001,
       "text": "【你再也无法纠缠我】\n如果召唤过埃贡，他会在贝勒尸体上发出最后的怒吼。回到两头飞龙的战场，取得埃贡的大弓、头盔、铠甲、臂甲、腰布和铃珠。随后再访龙飨大祭坛；女祭司留下的东西取决于她是否喝过「修里耶的秘药」。",
@@ -3576,6 +3906,16 @@
     }
   ],
   "trina": [
+    {
+      "when": "esd_get_flag(20010800)",
+      "terminal": true,
+      "label": "无后续",
+      "text": "",
+      "message": null,
+      "pages": [],
+      "discoveredWhen": "esd_get_flag(22009255)",
+      "reason": "DLC 最终拉达恩战结束；修里耶听见托莉娜的话仍有两场召唤战，不能提前隐藏。"
+    },
     {
       "when": "esd_get_flag(22009239)",
       "message": 88350001,

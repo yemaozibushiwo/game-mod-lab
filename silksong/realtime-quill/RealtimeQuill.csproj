@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>SilksongRealtimeQuill</AssemblyName>
+    <GamePath Condition="'$(GamePath)' == ''">D:\SteamLibrary\steamapps\common\Hollow Knight Silksong</GamePath>
+    <LoaderPath Condition="'$(LoaderPath)' == ''">$(MSBuildThisFileDirectory)..\..\build\silksong\loader\BepInEx\core</LoaderPath>
+    <ManagedPath>$(GamePath)\Hollow Knight Silksong_Data\Managed</ManagedPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\dist\silksong\realtime-quill\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(LoaderPath)\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(LoaderPath)\0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedPath)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedPath)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedPath)\UnityEngine.dll" Private="false" />
+  </ItemGroup>
+</Project>

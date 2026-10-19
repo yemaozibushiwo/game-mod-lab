@@ -1,0 +1,16 @@
+{
+  "version": "0.2.2",
+  "date": "2026-10-07 11:37:53",
+  "game_started": false,
+  "catalog_entries": 310,
+  "tool_coverage": 66,
+  "description_getters": 10,
+  "resolved_game_api_references": 107,
+  "data_regression_tests": 9,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "sha256": "5fc9ddc8661fda731829caf7a91d1ea4d748529e5e06d26ba5253ee621d2cff0",
+  "installed_sha256": "5fc9ddc8661fda731829caf7a91d1ea4d748529e5e06d26ba5253ee621d2cff0",
+  "runtime_validation": "Not performed: user requested no game launch",
+  "install_status": "installed; hash verified; game not launched"
+}

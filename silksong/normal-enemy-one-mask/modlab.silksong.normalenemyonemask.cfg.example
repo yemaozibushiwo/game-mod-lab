@@ -1,0 +1,6 @@
+[General]
+Enabled = true
+
+[Detection]
+# 可补充 Boss 生命对象精确名称，以分号分隔。
+AdditionalBossNames =

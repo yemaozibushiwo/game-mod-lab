@@ -15,4 +15,5 @@ CrimsonPoolState.ini
 __pycache__/
 .vs/
 .vscode/
+.modlab/
 dist/elden-ring/player-air-jump/action/script/c0000.hks

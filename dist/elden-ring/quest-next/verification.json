@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0-next.4",
+  "dllSha256": "82BB825C2E257EC5D7D079F8EF4243103361E535C3EAAA0E259973D0CB3C112F",
+  "terminalQuestCount": 34,
+  "guidanceBranchCount": 281,
+  "guidanceTestsPassed": 10,
+  "nativeExpressionsChecked": 35,
+  "largestNativeExpressionBytes": 288,
+  "nativeExpressionCapacityBytes": 1024,
+  "installRestoreRoundTrip": true,
+  "priorHrrSnapshotHidesBlaidd": true,
+  "installed": true,
+  "loaded": true,
+  "playerMenuVerification": false,
+  "backup": "D:\\EldenRing-Save-Recovery\\2026-10-03-123337-before-quest-next-completion-filter"
+}

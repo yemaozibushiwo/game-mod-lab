@@ -1,6 +1,31 @@
 using System.Security.Cryptography;
 using SoulsFormats;
 
+// Offline dashboard: prove that dropping the map override preserves every other param.
+if (args.Length == 3 && args[0] == "--verify-map-only")
+{
+    var active = SFUtil.DecryptERRegulation(args[1]);
+    var baseline = SFUtil.DecryptERRegulation(args[2]);
+    if (active.Version != baseline.Version || active.Files.Count != baseline.Files.Count)
+        throw new InvalidDataException("Regulation versions or file counts differ.");
+    int maps = 0;
+    foreach (var file in active.Files)
+    {
+        var original = baseline.Files.Single(f => f.ID == file.ID && f.Name == file.Name);
+        if (Path.GetFileName((file.Name ?? "").Replace('\\', '/')) == "WorldMapPointParam.param")
+        {
+            maps++;
+            if (PARAM.Read(file.Bytes).Rows.Count <= PARAM.Read(original.Bytes).Rows.Count)
+                throw new InvalidDataException("Expected added map markers.");
+        }
+        else if (!file.Bytes.SequenceEqual(original.Bytes))
+            throw new InvalidDataException($"Unrelated param differs: {file.Name}");
+    }
+    if (maps != 1) throw new InvalidDataException("Expected exactly one map param.");
+    Console.WriteLine("Verified: only WorldMapPointParam differs; baseline is safe for map-off.");
+    return 0;
+}
+
 if (args.Length != 3)
 {
     Console.Error.WriteLine("Usage: MergeNativeMap <current-regulation.bin> <merged-WorldMapPointParam.param> <output-regulation.bin>");

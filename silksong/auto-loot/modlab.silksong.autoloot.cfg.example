@@ -1,0 +1,7 @@
+[General]
+
+# 自动吸取念珠和甲壳碎片。修改后重启游戏。
+Enabled = true
+
+# 吸取当前场景中已生成的掉落物，取消原生磁吸距离限制。
+SceneWide = true

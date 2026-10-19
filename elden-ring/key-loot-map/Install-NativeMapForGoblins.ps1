@@ -2,12 +2,14 @@ param(
     [string]$GameDir = 'D:\SteamLibrary\steamapps\common\ELDEN RING\Game',
     [string]$ModSource = (Join-Path $env:TEMP 'map-for-goblins-v1.17-official\Map for Goblins v1.17'),
     [Parameter(Mandatory = $true)][string]$MergedRegulation,
-    [string]$WitchyBnd = 'D:\Code\EldenRingStory\tools\WitchyBND-3.0.1.0\WitchyBND.exe'
+    [string]$WitchyBnd = 'D:\Code\EldenRingStory\tools\WitchyBND-3.0.1.0\WitchyBND.exe',
+    [string]$EsdTool = 'D:\Code\EldenRingStory\tools\ESDLang\Script\bin\Release\net6.0-windows\win-x64\esdtool.exe',
+    [string]$Python = 'python'
 )
 
 $ErrorActionPreference = 'Stop'
 if (Get-Process -Name eldenring -ErrorAction SilentlyContinue) { throw 'Exit ELDEN RING before installation.' }
-foreach ($path in @($GameDir, $ModSource, $MergedRegulation, $WitchyBnd)) {
+foreach ($path in @($GameDir, $ModSource, $MergedRegulation, $WitchyBnd, $EsdTool, $Python)) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing prerequisite: $path" }
 }
 $game = (Resolve-Path -LiteralPath $GameDir).Path
@@ -136,16 +138,55 @@ foreach ($spec in @(
     $officialXml = Join-Path $officialFolder ($fmgName + '.fmg.xml')
     $chineseXml = Join-Path $workFolder ($fmgName + '.fmg.xml')
     MergeAddedTexts $officialXml $chineseXml $lookup
+    if ($archiveName -eq 'menu_dlc02') {
+        $englishWorkBnd = Join-Path $work 'menu_dlc02.engus.msgbnd.dcx'
+        Copy-Item -LiteralPath $officialBnd -Destination $englishWorkBnd
+        InvokeWitchy $englishWorkBnd
+        $englishWorkFolder = Join-Path $work 'menu_dlc02-engus-msgbnd-dcx'
+        UnpackFmg $englishWorkFolder $fmgName
+        $englishWorkXml = Join-Path $englishWorkFolder ($fmgName + '.fmg.xml')
+
+        $talkSource = Join-Path $source 'script\talk\m00_00_00_00.talkesdbnd.dcx'
+        $decompiled = Join-Path $work 'decompiled'
+        New-Item -ItemType Directory -Path $decompiled | Out-Null
+        $toolRoot = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $EsdTool) '..\..\..\..\..')).Path
+        Push-Location $toolRoot
+        try {
+            & $EsdTool -er -basedir $source -esddir 'script\talk' -i $talkSource -writepy (Join-Path $decompiled '%e.py') | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "ESDTool decompilation failed (exit $LASTEXITCODE)." }
+        }
+        finally { Pop-Location }
+        $patchedPy = Join-Path $work 't000001000.py'
+        & $Python (Join-Path $PSScriptRoot 'Patch-GoblinMenu.py') `
+            --source (Join-Path $decompiled 't000001000.py') --output $patchedPy `
+            --chinese $chineseXml --english $englishWorkXml
+        if ($LASTEXITCODE -ne 0) { throw "Goblin menu patch failed (exit $LASTEXITCODE)." }
+        $patchedTalk = Join-Path $work 'm00_00_00_00.talkesdbnd.dcx'
+        Push-Location $toolRoot
+        try {
+            & $EsdTool -er -basedir $source -esddir 'script\talk' -i $patchedPy -writebndfile $patchedTalk | Out-Null
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $patchedTalk)) {
+                throw "ESDTool compilation failed (exit $LASTEXITCODE)."
+            }
+        }
+        finally { Pop-Location }
+        InvokeWitchy $englishWorkXml
+        InvokeWitchy $englishWorkFolder
+        BackupAndCopy $englishWorkBnd (Join-Path $mod 'msg\engus\menu_dlc02.msgbnd.dcx')
+    }
     InvokeWitchy $chineseXml
     InvokeWitchy $workFolder
     if (-not (Test-Path -LiteralPath $workBnd)) { throw "Could not repack: $workBnd" }
     BackupAndCopy $workBnd $currentBnd
-    BackupAndCopy $officialBnd (Join-Path $mod ('msg\engus\' + $archiveName + '.msgbnd.dcx'))
+    if ($archiveName -ne 'menu_dlc02') {
+        BackupAndCopy $officialBnd (Join-Path $mod ('msg\engus\' + $archiveName + '.msgbnd.dcx'))
+    }
 }
 
-foreach ($relative in @('menu\02_120_worldmap.gfx', 'script\talk\m00_00_00_00.talkesdbnd.dcx')) {
+foreach ($relative in @('menu\02_120_worldmap.gfx')) {
     BackupAndCopy (Join-Path $source $relative) (Join-Path $mod $relative)
 }
+BackupAndCopy $patchedTalk (Join-Path $mod 'script\talk\m00_00_00_00.talkesdbnd.dcx')
 BackupAndCopy $MergedRegulation (Join-Path $mod 'regulation.bin')
 
 $dll = Join-Path $game 'mods\MapForGoblins.dll'

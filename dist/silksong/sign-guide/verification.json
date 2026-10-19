@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "date": "2026-10-07 20:28:09",
+  "sign_entries": 20,
+  "embedded_images": 20,
+  "resolved_game_unity_references": 42,
+  "game_started": false,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "sha256": "82b051988a58448d919720d8b6f875791ee42c1102d8ce056801df78d0e24b4e",
+  "installed_sha256": "82b051988a58448d919720d8b6f875791ee42c1102d8ce056801df78d0e24b4e",
+  "runtime_validation": "Not performed: game not launched"
+}

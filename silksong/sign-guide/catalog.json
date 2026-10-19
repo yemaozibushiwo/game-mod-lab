@@ -1,0 +1,122 @@
+[
+  {
+    "id": "workshop",
+    "asset": "song_city_break_sign_pins_workshop",
+    "title": "针具 / 工具工坊",
+    "description": "图中的圆筒与针形符号是工坊标志，指向针具、工具相关的制作场所。进入后查看工坊提供的服务。"
+  },
+  {
+    "id": "bench",
+    "asset": "dock_b__0015_bench",
+    "title": "长椅",
+    "description": "可休息、恢复状态、调整装备和保存进度。若牌子指向其他房间，长椅在对应方向。"
+  },
+  {
+    "id": "station",
+    "asset": "signs__0000_belltown_sign_station",
+    "title": "钟道车站",
+    "description": "通往钟道车站。按原生条件解锁后，可通过钟道前往其他已开放的车站。"
+  },
+  {
+    "id": "mapper",
+    "asset": "song_city_break_sign_map",
+    "title": "制图师 / 地图",
+    "description": "指向制图师或地图相关地点。可寻找地图购买和区域探索信息。"
+  },
+  {
+    "id": "nailsmith",
+    "asset": "pinsmith_house_sign_0000_1",
+    "title": "针匠",
+    "description": "指向针匠的住所或工坊，可强化针刃。费用和材料以当前强化等级及店内提示为准。"
+  },
+  {
+    "id": "relics",
+    "asset": "belltown_sign_0006_1_relic",
+    "title": "古物商",
+    "description": "指向古物相关商人。可询问、出售已收集的古物，交易价格以商人报价为准。"
+  },
+  {
+    "id": "bank",
+    "asset": "dock_b__0015_bank",
+    "title": "念珠银行",
+    "description": "指向念珠银行 / 念珠兑换服务。散念珠与念珠串的兑换及费用按店内规则办理。"
+  },
+  {
+    "id": "courier",
+    "asset": "belltown_courier_sign",
+    "title": "信使 / 投递处",
+    "description": "指向信使或投递服务地点。和 NPC 交谈，查看可办理的配送事务。"
+  },
+  {
+    "id": "tavern",
+    "asset": "dock_b__0014_tavern",
+    "title": "酒馆 / 饮食",
+    "description": "冒热气的容器表示酒馆或饮食服务地点。具体可购买或使用的服务以店内提示为准。"
+  },
+  {
+    "id": "caravan",
+    "asset": "caravan_sign_0000_1",
+    "title": "跳蚤旅团",
+    "description": "跳蚤形图案表示旅团相关地点，可寻找旅团成员及其提供的服务。"
+  },
+  {
+    "id": "rest",
+    "asset": "dock_b__0020_sign_board_pilgrim_rest",
+    "title": "休憩处 / 长椅",
+    "description": "此完整门牌绘有长椅，指向休息地点。不要把门牌的外框当作另一种功能图案。"
+  },
+  {
+    "id": "lift",
+    "asset": "grey_sign_hang_break_0003_1_new_lift",
+    "title": "升降通道",
+    "description": "竖直箱体形图案用于指示升降设施。是否能启动、如何解锁，以现场机关为准。"
+  },
+  {
+    "id": "bellshrine",
+    "asset": "dock_b__0012_bellshrine",
+    "title": "钟祠",
+    "description": "钟形图案标记钟祠或钟建筑相关的方向。是否可敲响或互动，以现场提示为准。"
+  },
+  {
+    "id": "citadel",
+    "asset": "dock_b__0013_citadel",
+    "title": "圣堡方向",
+    "description": "大型建筑与圆形纹样组合用于标记圣堡方向。这是目的地方向标记。"
+  },
+  {
+    "id": "town",
+    "asset": "dock_b__0010_town",
+    "title": "城镇 / 聚居地",
+    "description": "多座建筑形状表示聚居地、城镇方向，可沿指示寻找居民和相关服务。"
+  },
+  {
+    "id": "camp",
+    "asset": "dock_b__0011_camp",
+    "title": "营地",
+    "description": "帐篷 / 尖顶建筑组合表示营地或暂住聚居处，具体居民和服务因地点不同而变化。"
+  },
+  {
+    "id": "library",
+    "asset": "song_city_break_sign_librarian",
+    "title": "图书 / 学者相关地点",
+    "description": "此牌子的原生资源标注为图书管理员标志，用于指示学者或藏书相关地点。"
+  },
+  {
+    "id": "baths",
+    "asset": "song_city_break_sign_baths",
+    "title": "浴场",
+    "description": "水面与蒸汽图案标记浴场相关地点，进入后按现场提示使用。"
+  },
+  {
+    "id": "lore",
+    "asset": "dock_b__0051_lore_sign",
+    "title": "文字 / 记事牌",
+    "description": "带成排符文的牌子通常是文字、故事或环境信息。出现互动提示时可阅读；符文本身不保证代表某种商店。"
+  },
+  {
+    "id": "arrow",
+    "asset": "dock_b__0027_sign_arrow",
+    "title": "方向箭头",
+    "description": "箭头说明路线方向；需要结合旁边的图案判断目的地。箭头本身不代表服务已经解锁。"
+  }
+]

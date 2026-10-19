@@ -29,6 +29,8 @@ powershell -ExecutionPolicy Bypass -File .\elden-ring\key-loot-map\Install-Nativ
 
 脚本会备份现有同名文件，并停用旧 `mods\MapForGoblins.dll`。中文菜单 166 条新文本已翻译。地图标记名称先通过 `native-map-param-merge/Translate-NativeMapNames.ps1` 从游戏中英物品表按 ID 对齐，再处理少量特殊名称；WitchyBND 将改好的 `PlaceName.fmg.xml` 重新打包为 `item_dlc02.msgbnd.dcx`，放到 `Game\mod\msg\zhocn\`。当前部署版已验证所有新增英文标记名称都被翻译。使用 `Game\launchmod_eldenring.bat` 启动，在赐福处手动开启想看的类别；官方模组默认不显示任何类别。精简配置已去掉的类别仍出现在赐福设置菜单中，但不会生成相应标记。
 
+赐福“地图标记设置”中，绿色表示已开启，灰色表示已关闭；类别条目绿色表示其下至少有一项已开启。点击单个项目即可直接切换，不再进入“显示／隐藏”二级菜单。菜单新增“已开启的项目”，按原有类别列出目前开启的项目，点击其中一项即可将其关闭。`Patch-GoblinMenu.py` 在安装时从官方谈话脚本生成这些改动，并为中、英文菜单生成对应的彩色文本；无需提交或分发游戏资源。
+
 汉化需要先用 WitchyBND 解包下载包的英文 `msg\engus\item_dlc02.msgbnd.dcx` 与游戏现有中文 `item_dlc02.msgbnd.dcx`，再解包各自的 `PlaceName.fmg`。在两份 XML 上运行：
 
 ```powershell

@@ -1,0 +1,7 @@
+[Menu]
+MenuMode = StandardBenchwarp
+ShowScene = false
+AlwaysToggleAll = false
+EnableDeploy = false
+EnableHotkeys = false
+RecoveryMode = false

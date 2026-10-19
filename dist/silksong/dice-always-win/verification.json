@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "date": "2026-10-07 19:04:50",
+  "game_started": false,
+  "scene_verification": "native Always Win -> HORNET -> Gain Rosaries; bank and payout preserved",
+  "resolved_api_references": 13,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "sha256": "284def2bff47b40cb4b31a757332f2b5c0d22d0b389ac6d6dead2c9033c6acb7",
+  "installed_sha256": "284def2bff47b40cb4b31a757332f2b5c0d22d0b389ac6d6dead2c9033c6acb7",
+  "runtime_validation": "Not performed; game not launched"
+}

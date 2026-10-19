@@ -15,4 +15,4 @@ foreach($record in $manifest.files) {
     if($record.existed) { Copy-Item -LiteralPath (Join-Path $folder $record.relative) -Destination $target -Force }
     else { Remove-Item -LiteralPath $target }
 }
-Write-Output 'Restored five mod paths. Save snapshots were not restored.'
+Write-Output "Restored $(@($manifest.files).Count) mod paths. Save snapshots were not restored."

@@ -1,0 +1,348 @@
+[
+  {
+    "id": "homothety-Benchwarp-1.2.0",
+    "folder": "Benchwarp",
+    "url": "https://thunderstore.io/package/download/homothety/Benchwarp/1.2.0/",
+    "sha256": "94ee5a6e2830e447387cc72d96f794dd7c1cda7ceb96fed30a7dcabed5040d53",
+    "files": [
+      {
+        "source": "plugins/Benchwarp.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/Benchwarp/Benchwarp.dll",
+        "sha256": "aff909ff172b4cd8cc9aad3a7e7c0d0510e99332958d228906acf7b226273294"
+      },
+      {
+        "source": "plugins/Benchwarp.pdb",
+        "target": "BepInEx/plugins/BenchwarpDependencies/Benchwarp/Benchwarp.pdb",
+        "sha256": "1ed1bcd7d20667bc599072a0722486a3398b57e317e09afab6f2140d26ad93b8"
+      },
+      {
+        "source": "plugins/languages/en.json",
+        "target": "BepInEx/plugins/BenchwarpDependencies/Benchwarp/languages/en.json",
+        "sha256": "1888b5767263c06e162d193f6b68a4e1849dc1396c9b7d9d264fbba22e8cb9e5"
+      }
+    ]
+  },
+  {
+    "id": "BepInEx-BepInExPack_Silksong-5.4.2304",
+    "folder": "BepInExPack",
+    "url": "https://thunderstore.io/package/download/BepInEx/BepInExPack_Silksong/5.4.2304/",
+    "sha256": "597edde201ed61438efcccc2a00a6829cc4b3ba816f9bdfeaf26054efd893f6d",
+    "files": [
+      {
+        "source": "BepInExPack/.doorstop_version",
+        "target": ".doorstop_version",
+        "sha256": "c4650c1208019130cf87a65c435054f668ab023cb208faa439db2e1abd864071"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/0Harmony.dll",
+        "target": "BepInEx/core/0Harmony.dll",
+        "sha256": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/0Harmony.xml",
+        "target": "BepInEx/core/0Harmony.xml",
+        "sha256": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/0Harmony20.dll",
+        "target": "BepInEx/core/0Harmony20.dll",
+        "sha256": "bbf97a2dca0298d9e27c1f0e2d5c2f96ecc1ae30aaa821ddec7b948a9f878ae3"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+        "target": "BepInEx/core/BepInEx.dll",
+        "sha256": "a64ac503266928d4a939821fba912b0510ba4af50a9649072f0c408146abad63"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.Harmony.dll",
+        "target": "BepInEx/core/BepInEx.Harmony.dll",
+        "sha256": "76dfe3bd2959ad12e5ef68bbb95b408f14eb5c54bdbbd56802dc681dedfc7bd7"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.Harmony.xml",
+        "target": "BepInEx/core/BepInEx.Harmony.xml",
+        "sha256": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.Preloader.dll",
+        "target": "BepInEx/core/BepInEx.Preloader.dll",
+        "sha256": "24ea4f141eb34631fd3a978abba1c6b4519a4c257b5f0716e09241ddf48a8628"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.Preloader.xml",
+        "target": "BepInEx/core/BepInEx.Preloader.xml",
+        "sha256": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/BepInEx.xml",
+        "target": "BepInEx/core/BepInEx.xml",
+        "sha256": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/HarmonyXInterop.dll",
+        "target": "BepInEx/core/HarmonyXInterop.dll",
+        "sha256": "48718fcb19f31f8a4549cb699ba890bf228b690983ba0c61fee81a1c76e4f851"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/Mono.Cecil.dll",
+        "target": "BepInEx/core/Mono.Cecil.dll",
+        "sha256": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/Mono.Cecil.Mdb.dll",
+        "target": "BepInEx/core/Mono.Cecil.Mdb.dll",
+        "sha256": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/Mono.Cecil.Pdb.dll",
+        "target": "BepInEx/core/Mono.Cecil.Pdb.dll",
+        "sha256": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/Mono.Cecil.Rocks.dll",
+        "target": "BepInEx/core/Mono.Cecil.Rocks.dll",
+        "sha256": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/MonoMod.RuntimeDetour.dll",
+        "target": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+        "sha256": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/MonoMod.RuntimeDetour.xml",
+        "target": "BepInEx/core/MonoMod.RuntimeDetour.xml",
+        "sha256": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/MonoMod.Utils.dll",
+        "target": "BepInEx/core/MonoMod.Utils.dll",
+        "sha256": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9"
+      },
+      {
+        "source": "BepInExPack/BepInEx/core/MonoMod.Utils.xml",
+        "target": "BepInEx/core/MonoMod.Utils.xml",
+        "sha256": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38"
+      },
+      {
+        "source": "BepInExPack/doorstop_config.ini",
+        "target": "doorstop_config.ini",
+        "sha256": "4d5c6dfa0f771c6a5b1b0c559aca0bd0ece7d08b08fff894708dc3b73ce73cfc"
+      },
+      {
+        "source": "BepInExPack/winhttp.dll",
+        "target": "winhttp.dll",
+        "sha256": "c8d4f45ca81979acda889aaa1b4334e010b70e4c3960b15d323d2829ab424257"
+      }
+    ]
+  },
+  {
+    "id": "MonoDetour-MonoDetour-0.7.13",
+    "folder": "MonoDetour-MonoDetour-0.7.13",
+    "url": "https://thunderstore.io/package/download/MonoDetour/MonoDetour/0.7.13/",
+    "sha256": "20335bcd0e73f4a7c8ab7bec2a15855fb5f5810a31c1a5baa42bd86e1a9fe108",
+    "files": [
+      {
+        "source": "core/com.github.MonoDetour.Bindings.Reorg.dll",
+        "target": "BepInEx/core/com.github.MonoDetour.Bindings.Reorg.dll",
+        "sha256": "724c7b5ffe7d15a4111746a70a3345402282a156885ee3aefe1c7cdf13331bf1"
+      },
+      {
+        "source": "core/com.github.MonoDetour.dll",
+        "target": "BepInEx/core/com.github.MonoDetour.dll",
+        "sha256": "f1cf676f03900e48faf12d6e82d323ef0ba0dc7cd78bf9dc517d9ab70cd81c5a"
+      },
+      {
+        "source": "core/com.github.MonoDetour.Reflection.dll",
+        "target": "BepInEx/core/com.github.MonoDetour.Reflection.dll",
+        "sha256": "d6dd751e3508279ce348c6a6b971a729f63c5993551c503fecb96709014bdd07"
+      }
+    ]
+  },
+  {
+    "id": "MonoDetour-MonoDetour_BepInEx_5-0.7.13",
+    "folder": "MonoDetour-MonoDetour_BepInEx_5-0.7.13",
+    "url": "https://thunderstore.io/package/download/MonoDetour/MonoDetour_BepInEx_5/0.7.13/",
+    "sha256": "150042d6984d801c28294908f42024d6cfbec458d21cd87694cf9d89a04bbd70",
+    "files": [
+      {
+        "source": "core/com.github.MonoDetour.Interop.HarmonyX.dll",
+        "target": "BepInEx/core/com.github.MonoDetour.Interop.HarmonyX.dll",
+        "sha256": "17b76ca328e12d96ea1233053dee1293d9db06119e98177d57a34c3b7c0fe1d1"
+      },
+      {
+        "source": "patchers/0.com.github.MonoDetour.BepInEx.5.dll",
+        "target": "BepInEx/patchers/0.com.github.MonoDetour.BepInEx.5.dll",
+        "sha256": "80f25cab22b6bcd45147240a5cd06b64d3019a897d8fe8ae90bb69e496642bff"
+      }
+    ]
+  },
+  {
+    "id": "SFGrenade-WavLib-1.1.1",
+    "folder": "SFGrenade-WavLib-1.1.1",
+    "url": "https://thunderstore.io/package/download/SFGrenade/WavLib/1.1.1/",
+    "sha256": "88bb11f1e19df237ea1dcf784cb47a36012b133c43ad19dfdd3dacf72ac864ad",
+    "files": [
+      {
+        "source": "WavLib.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/SFGrenade-WavLib-1.1.1/WavLib.dll",
+        "sha256": "5b70d29de71ad671add2a86bc27947b4512136fa65ed1f5052d277e66e282b7a"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-AssetHelper-1.3.2",
+    "folder": "silksong_modding-AssetHelper-1.3.2",
+    "url": "https://thunderstore.io/package/download/silksong_modding/AssetHelper/1.3.2/",
+    "sha256": "01ddca4d9b29502879055380f754123a14fdc1e51f70634dbade0c39d7fd4d7e",
+    "files": [
+      {
+        "source": "plugins/AssetHelper.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetHelper.dll",
+        "sha256": "837cd613ee49ebcfa9693f08713a27527f3fe7fb1ad9bb65f9c42907eb6561fa"
+      },
+      {
+        "source": "plugins/AssetHelper.pdb",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetHelper.pdb",
+        "sha256": "7fce7da59ecc14cca018a52fcbd3e2bdae50ab52ce112d025271db7af83bc9b6"
+      },
+      {
+        "source": "plugins/AssetHelper.xml",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetHelper.xml",
+        "sha256": "2cedede25cc7ea2b8a3f4d88526da9b0fec3a19c797aa3f308a273a9ec713251"
+      },
+      {
+        "source": "plugins/AssetHelperLib.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetHelperLib.dll",
+        "sha256": "8dbed3c6604a62a6b3aad572da4f388a6442135f24e722743265fd20b4292612"
+      },
+      {
+        "source": "plugins/AssetHelperLib.xml",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetHelperLib.xml",
+        "sha256": "46474d924c37e54385cc7899194a49682e0b4714a372785346323514795d9c1f"
+      },
+      {
+        "source": "plugins/AssetsTools.NET.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetsTools.NET.dll",
+        "sha256": "60aa43d8fc284c1599b478e8e197e915979fe5b31df7f3f3dd446e78d2435959"
+      },
+      {
+        "source": "plugins/AssetsTools.NET.xml",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/AssetsTools.NET.xml",
+        "sha256": "1a577a7e56db41a508661d440e609ef46f7e2b4657a70938cc149430f1e6e92b"
+      },
+      {
+        "source": "plugins/languages/en.json",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-AssetHelper-1.3.2/languages/en.json",
+        "sha256": "86deaad915e0ae93661d5389d47b11606d85dbebb5d34d7e404f3425125ea24e"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-DataManager-1.2.2",
+    "folder": "silksong_modding-DataManager-1.2.2",
+    "url": "https://thunderstore.io/package/download/silksong_modding/DataManager/1.2.2/",
+    "sha256": "d196a270b08a9ac2a63d9f07a8d48fcd72adc87a7d348833e234c31cc0eae47c",
+    "files": [
+      {
+        "source": "plugins/languages/en.json",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-DataManager-1.2.2/languages/en.json",
+        "sha256": "c5a60cf1a410f3f04ee24e079bd422fd2f23f651f24ccfe79639683a05e071c2"
+      },
+      {
+        "source": "plugins/languages/pt.json",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-DataManager-1.2.2/languages/pt.json",
+        "sha256": "ba57ff32a5a068a8014c156d9edd473c058c38b0bb066f642c29279dbbaff7ab"
+      },
+      {
+        "source": "Silksong.DataManager.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-DataManager-1.2.2/Silksong.DataManager.dll",
+        "sha256": "f5281c5f162aebf3b6147171ca8b27cf44c528d54fe306b11f28fa773873e9fc"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-FsmUtil-0.3.16",
+    "folder": "silksong_modding-FsmUtil-0.3.16",
+    "url": "https://thunderstore.io/package/download/silksong_modding/FsmUtil/0.3.16/",
+    "sha256": "09d7670b9f4feea64a370fc687a5ce6cb3ada044493db6906c57569253dd55d3",
+    "files": [
+      {
+        "source": "Silksong.FsmUtil.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-FsmUtil-0.3.16/Silksong.FsmUtil.dll",
+        "sha256": "53c16a6c451b560625e8be0c9a6f3c4db03e571951d11a63729f1670aca27302"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-I18N-1.0.2",
+    "folder": "silksong_modding-I18N-1.0.2",
+    "url": "https://thunderstore.io/package/download/silksong_modding/I18N/1.0.2/",
+    "sha256": "b70f3291b47b04fc732f9523e5821ce6225722cf7fb0338120f232879dcbcca8",
+    "files": [
+      {
+        "source": "Silksong.I18N.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-I18N-1.0.2/Silksong.I18N.dll",
+        "sha256": "2b7f7e7dd6edede8e89eaab19baabb2a45b1006f30c787c2b893f7984b01ed07"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-ModMenu-0.7.4",
+    "folder": "silksong_modding-ModMenu-0.7.4",
+    "url": "https://thunderstore.io/package/download/silksong_modding/ModMenu/0.7.4/",
+    "sha256": "45ebdcf6bd69097aabc498c09d5442bfd565e9863a81eb030744b508f756071e",
+    "files": [
+      {
+        "source": "Silksong.ModMenu.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-ModMenu-0.7.4/Silksong.ModMenu.dll",
+        "sha256": "5ad91629b018c1e2fd0d1a45478f9212493f7d42d8e8da0a58d40c1d9de21072"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-SilksongPrepatcher-1.3.0",
+    "folder": "silksong_modding-SilksongPrepatcher-1.3.0",
+    "url": "https://thunderstore.io/package/download/silksong_modding/SilksongPrepatcher/1.3.0/",
+    "sha256": "213ccff279907343e7a6a12bf9aa5104531876cbccaa00e5d7e7dbf803f993d1",
+    "files": [
+      {
+        "source": "patchers/SilksongPrepatcher.dll",
+        "target": "BepInEx/patchers/SilksongPrepatcher.dll",
+        "sha256": "e351ad6871a4bf11f5fdb72e83c1e00ea78bb54ad7d22648bbd510368362d6ae"
+      },
+      {
+        "source": "patchers/SilksongPrepatcher.pdb",
+        "target": "BepInEx/patchers/SilksongPrepatcher.pdb",
+        "sha256": "6bcda397fe099db8a7cafed2ba8e0bc24b54c9ad8090feea646ed93796f318a9"
+      },
+      {
+        "source": "plugins/PrepatcherPlugin.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-SilksongPrepatcher-1.3.0/PrepatcherPlugin.dll",
+        "sha256": "a2cf2fc2a5aed6941c7bd0011994d7b6ce85ae9866cb90916118055b1b5d5d6b"
+      },
+      {
+        "source": "plugins/PrepatcherPlugin.pdb",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-SilksongPrepatcher-1.3.0/PrepatcherPlugin.pdb",
+        "sha256": "6ecd7ca4f0592367dfdffa6fddf9c83476788f07609ed68445369a67cc840dd0"
+      },
+      {
+        "source": "plugins/PrepatcherPlugin.xml",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-SilksongPrepatcher-1.3.0/PrepatcherPlugin.xml",
+        "sha256": "5abd3ff942ea0738a10ef29faaaf7dc3c12206282db56a604b59412c3d1741a9"
+      }
+    ]
+  },
+  {
+    "id": "silksong_modding-UnityHelper-1.2.0",
+    "folder": "silksong_modding-UnityHelper-1.2.0",
+    "url": "https://thunderstore.io/package/download/silksong_modding/UnityHelper/1.2.0/",
+    "sha256": "df873adff40853869eef0aa62040317063de6c07f5af6177ad3bdb945748b024",
+    "files": [
+      {
+        "source": "UnityHelper.dll",
+        "target": "BepInEx/plugins/BenchwarpDependencies/silksong_modding-UnityHelper-1.2.0/UnityHelper.dll",
+        "sha256": "88b42a34a7cac3d8ea3466773184ab39e0c828b9718b501cf5127e0a7b0e5e10"
+      }
+    ]
+  }
+]

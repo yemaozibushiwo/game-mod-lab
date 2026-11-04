@@ -14,7 +14,7 @@ try{
  $stream.Position=0x3c; $pe=$reader.ReadUInt32()
  $stream.Position=$pe+8; $timestamp=$reader.ReadUInt32()
  $stream.Position=$pe+24+56; $imageSize=$reader.ReadUInt32()
- if($timestamp -ne 0x6A96B418 -or $imageSize -ne 0x05E0DA00){throw 'Unsupported game executable.'}
+ if(-not(($timestamp -eq 0x6A96B418 -and $imageSize -eq 0x05E0DA00) -or ($timestamp -eq 0x6AABF7E7 -and $imageSize -eq 0x05DFD600))){throw 'Unsupported game executable.'}
 }finally{$stream.Dispose()}
 $config=Get-Content -LiteralPath (Join-Path $game 'config_eldenring.toml') -Raw
 if($config -notmatch 'path\s*=\s*"mod"'){throw 'Existing Mod Engine configuration must load the mod folder.'}

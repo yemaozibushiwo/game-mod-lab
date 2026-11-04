@@ -23,6 +23,6 @@ $archive=Join-Path $out 'InfiniteLarvalTears-0.1.0.zip'
 Compress-Archive -LiteralPath $archiveFiles -DestinationPath $archive -Force
 $reportDirectory=Join-Path $out 'infinite-larval-tears'
 New-Item -ItemType Directory -Path $reportDirectory -Force | Out-Null
-@{version='0.1.0';gameVersion='1.17.1';peTimestamp='6A96B418';imageSize='05E0DA00';hookRva='0208AD90';goods=@(8185,2008033);outputSha256=(Get-FileHash -LiteralPath $dll).Hash;archiveSha256=(Get-FileHash -LiteralPath $archive).Hash;coreTestsPassed=$true;nativeDetourTestsPassed=$true;gameplayVerified=$false} |
-    ConvertTo-Json | Set-Content -LiteralPath (Join-Path $reportDirectory 'verification.json') -Encoding UTF8
+@{version='0.1.0';supportedBuilds=@(@{gameVersion='1.17.1';peTimestamp='6A96B418';sizeOfImage='05E0DA00';hookRva='0208AD90'},@{gameVersion='2.7.2.0';peTimestamp='6AABF7E7';sizeOfImage='05DFD600';hookRva='0208C4C0'});goods=@(8185,2008033);outputSha256=(Get-FileHash -LiteralPath $dll).Hash;archiveSha256=(Get-FileHash -LiteralPath $archive).Hash;coreTestsPassed=$true;nativeDetourTestsPassed=$true;gameplayVerified=$false} |
+    ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $reportDirectory 'verification.json') -Encoding UTF8
 Write-Output "Share package: $archive"

@@ -4,7 +4,7 @@
 
 升序先按主补正分为力气、灵巧、智力、信仰、感应、无补正；组内按该属性的能力需求从低到高，再按补正系数从高到低排列。需求和系数相同由原生列表的后续排序键处理。主补正比较当前质变参数乘以当前强化等级的补正倍率；两项完全相等时按上述属性顺序决定。无补正武器置于末尾。原生反向排序按钮反转整个顺序。
 
-使用 Elden Mod Loader 加载 `Game/mods/WeaponBuildSort.dll`。只支持本机 ER 1.17.1（PE 时间戳 `6A96B418`，映像大小 `05E0DA00`），加载时进一步校验 8 个原生入口的机器码。不修改 regulation、文本包、物品或角色存档。自定义模式仅在本次游戏进程内记忆；游戏设置保存合法的原生默认／类型排序值，重启后可重新选择新模式。
+使用 Elden Mod Loader 加载 `Game/mods/WeaponBuildSort.dll`。支持本机 ER 1.17.1（PE 时间戳 `6A96B418`，映像大小 `05E0DA00`）和 2.7.2.0（`6AABF7E7`，`05DFD600`，地址见 [`GameBuild.hpp`](../GameBuild.hpp)），加载时进一步校验 8 个原生入口的机器码。不修改 regulation、文本包、物品或角色存档。自定义模式仅在本次游戏进程内记忆；游戏设置保存合法的原生默认／类型排序值，重启后可重新选择新模式。
 
 执行 `build.cmd` 构建并运行 1297 项计算和会话映射检查。正常退出游戏后执行 `Install.ps1`，安装记录保存在 `Game/mod-backups/weapon-build-sort-时间/`。日志为 `Game/WeaponBuildSort.log`。卸载时正常退出后移走 DLL，或执行 `Restore.ps1 -BackupDirectory <备份目录>`。
 

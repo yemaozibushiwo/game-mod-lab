@@ -12,7 +12,7 @@
 
 ## 构建
 
-运行 `Build.ps1`，依赖 MSVC、CMake、Python 和四个固定版本的 MIT 上游依赖。`generate.py` 以本地固定 Quest Log 源码和中文数据生成 ESD 状态，输出到 `build/quest-next/patched`；DLL 和文本输出到 `dist/elden-ring/quest-next`。仅支持本机 ER 可执行文件时间戳 `6A96B418`、映像大小 `05E0DA00`；版本不匹配不安装钩子。
+运行 `Build.ps1`，依赖 MSVC、CMake、Python 和四个固定版本的 MIT 上游依赖。`generate.py` 以本地固定 Quest Log 源码和中文数据生成 ESD 状态，输出到 `build/quest-next/patched`；DLL 和文本输出到 `dist/elden-ring/quest-next`。仅支持本机 ER 可执行文件 1.17.1（时间戳 `6A96B418`、映像大小 `05E0DA00`）和 2.7.2.0（`6AABF7E7`、`05DFD600`），上游四个特征码在两版中命中情况相同；版本不匹配不安装钩子。
 
 运行 `python test_guidance.py` 执行 10 组检查，验证菜单和下一步的完成过滤、半狼终态优先级、待领奖与跨角色分支保留、历史条件保留、九死根计数、文本解析与多行布局。已用 HRR 的本地旧快照核对半狼会被隐藏；新过滤仍需游戏内查看。
 

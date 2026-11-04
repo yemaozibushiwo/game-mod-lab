@@ -24,12 +24,12 @@
 | 只狼 1.06 | InfiniteBuffs | 指定限时消耗品增益改为无限持续 | `sekiro/InfiniteBuffs.cpp` |
 | 艾尔登法环（指定 EXE 版本） | CrimsonPool 0.1.4 | 按红瓶的实际治疗量转换生命值，并维护血条显示 | `elden-ring/CrimsonPool.cpp` |
 | 艾尔登法环（指定 EXE 版本） | InfiniteFP | 施法时不减少 FP | `elden-ring/InfiniteFP.cpp` |
-| 艾尔登法环 1.17.1 | 泪滴幼体无限使用 | 至少持有一个时，蕾娜菈重新诞生不扣数量；兼容原版与 DLC 幼体，独立 DLL | `elden-ring/infinite-larval-tears/README.md` |
-| 艾尔登法环 1.17.1 | KeyLootMap | 在地图标记尚未拾取的关键道具，支持总开关和分类开关 | `elden-ring/key-loot-map/README.md` |
-| 艾尔登法环 1.17.1 | GreatRuneAlways / RuneWallQol | 自动激活装备的大卢恩；未打开的隐藏墙增加发光提示 | `elden-ring/rune-wall-qol/README.md` |
-| 艾尔登法环 1.17.1 | 未竟篇章：下一步 | 34 条已发现的任务线显示后续地点、行动和条件，保留历史记录 | `elden-ring/quest-next/README.md` |
-| 艾尔登法环 1.17.1 | 人物无限多段跳 | 0.2.0 按原跳跃键在空中重复起跳，人物步行与手柄实测通过 | `elden-ring/player-air-jump/README.md` |
-| 艾尔登法环 1.17.1 | 强化自动补购锻造石 | 0.2.0 缺少石头时显示补购与强化费用，额外确认后按缺口付费；原生强化实测通过 | `elden-ring/auto-smith-stones/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | 泪滴幼体无限使用 | 至少持有一个时，蕾娜菈重新诞生不扣数量；兼容原版与 DLC 幼体，独立 DLL | `elden-ring/infinite-larval-tears/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | KeyLootMap | 在地图标记尚未拾取的关键道具，支持总开关和分类开关 | `elden-ring/key-loot-map/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | GreatRuneAlways / RuneWallQol | 自动激活装备的大卢恩；未打开的隐藏墙增加发光提示 | `elden-ring/rune-wall-qol/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | 未竟篇章：下一步 | 34 条已发现的任务线显示后续地点、行动和条件，保留历史记录 | `elden-ring/quest-next/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | 人物无限多段跳 | 0.2.0 按原跳跃键在空中重复起跳，人物步行与手柄实测通过 | `elden-ring/player-air-jump/README.md` |
+| 艾尔登法环 1.17.1 / 2.7.2.0 | 强化自动补购锻造石 | 0.2.0 缺少石头时显示补购与强化费用，额外确认后按缺口付费；原生强化实测通过 | `elden-ring/auto-smith-stones/README.md` |
 
 ## 目录
 
@@ -49,9 +49,11 @@ sekiro\build.cmd
 elden-ring\build.cmd
 ```
 
-脚本使用现有 `cl`，或通过 `vswhere` 找到 Visual Studio；中间文件写入忽略的 `build/`，产物写入 `dist/`。只狼构建先运行 11 项纯算术检查。源码和二进制只对代码中校验过的游戏版本有效；游戏更新后应先重新核对结构、偏移及函数签名。
+脚本使用现有 `cl`，或通过 `vswhere` 找到 Visual Studio；中间文件写入忽略的 `build/`，产物写入 `dist/`。只狼构建先运行 11 项纯算术检查。源码和二进制只对代码中校验过的游戏版本有效；游戏更新后应先重新核对结构、偏移及函数签名。法环 DLL 的地址集中在 [`elden-ring/GameBuild.hpp`](elden-ring/GameBuild.hpp)，目前支持 1.17.1 和 2026-10-20 更新后的 EXE 2.7.2.0；表中的实测结论来自 1.17.1，2.7.2.0 仅完成静态核对，迁移方法见[现场笔记](docs/field-notes.md)。
 
 ## 安装与停用
+
+法环 10 项功能现可用 `python elden-ring/packaging/build_packages.py` 分别生成独立安装包，输出至 `dist/elden-ring/packages-local/`。7 个 DLL 类包使用 Elden Mod Loader；多段跳、隐藏墙和地图标记为 Mod Engine 2 资源包，包含本机游戏资源，仅供本机备份、不公开分发。每包附中文说明、版本与哈希检查、安装备份及恢复入口，详见[打包说明](elden-ring/packaging/README.md)。
 
 安装前正常退出游戏并备份对应存档。只狼需要已有的 ASI Loader：把 `dist/sekiro/*.asi` 和相应的 `.ini.example`（去掉 `.example`）放到游戏根目录。各模组可在 INI 中设 `Enabled=0` 停用；完全卸载时退出游戏，再移走相应 ASI。GourdHealth 的已兑换葫芦会在下一次坐佛时由游戏补满。InfiniteGoods 和 InfiniteBuffs 的作用对象及例外见[现场笔记](docs/field-notes.md)。
 

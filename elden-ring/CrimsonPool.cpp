@@ -11,9 +11,11 @@
 #include <cstring>
 #include <climits>
 #include "MinHook.h"
+#include "GameBuild.hpp"
 
 using P = uintptr_t;
 static P base = 0;
+static const GameBuild::Build* build=nullptr;
 static HANDLE logFile = INVALID_HANDLE_VALUE;
 static wchar_t iniPath[MAX_PATH]{}, statePath[MAX_PATH]{};
 static std::atomic<P> activeData{0};
@@ -40,8 +42,8 @@ static void log(const char* fmt,...){
     va_list ap;va_start(ap,fmt);std::vsnprintf(line+n,sizeof(line)-n-4,fmt,ap);va_end(ap);
     strcat_s(line,"\r\n");DWORD done;WriteFile(logFile,line,(DWORD)std::strlen(line),&done,nullptr);
 }
-static P gameData(){P g=read<P>(base+0x3D61F98);return g?read<P>(g+8):0;}
-static P player(){P w=read<P>(base+0x3D69FF8);P net=w?read<P>(w+0x10EF8):0;return net?read<P>(net):0;}
+static P gameData(){P g=read<P>(base+build->gameDataMan);return g?read<P>(g+8):0;}
+static P player(){P w=read<P>(base+build->worldChrMan);P net=w?read<P>(w+0x10EF8):0;return net?read<P>(net):0;}
 static P chrData(P p){P m=read<P>(p+0x190);return m?read<P>(m):0;}
 static uint64_t nameKey(P pg){
     uint64_t h=14695981039346656037ull;
@@ -67,7 +69,7 @@ static P flaskQuantity(P pg,int& itemId){
     return 0;
 }
 static P paramFile(int index){
-    P repo=read<P>(base+0x3D85F58);P e=repo?read<P>(repo+0x80+0x48ull*index+8):0;
+    P repo=read<P>(base+build->soloParamRepository);P e=repo?read<P>(repo+0x80+0x48ull*index+8):0;
     e=e?read<P>(e+0x80):0;e=e?read<P>(e+0x80):0;
     int count=read<uint16_t>(e+0xA);
     return count>0&&count<60000?e:0;
@@ -262,23 +264,24 @@ static DWORD WINAPI worker(void*){
     wcscpy_s(statePath,root);wcscat_s(statePath,L"CrimsonPoolState.ini");
     wchar_t logPath[MAX_PATH];wcscpy_s(logPath,root);wcscat_s(logPath,L"CrimsonPool.log");
     logFile=CreateFileW(logPath,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base;auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418||nt->OptionalHeader.SizeOfImage!=0x05E0DA00){
+    auto nt=GameBuild::headers(base);
+    build=GameBuild::detect(base);
+    if(!build){
         log("UNSUPPORTED executable timestamp=%08x image=%08x",nt->FileHeader.TimeDateStamp,nt->OptionalHeader.SizeOfImage);return 0;
     }
     const unsigned char signature[]={0x89,0x54,0x24,0x10,0xC7,0x44,0x24,0x18};
     const unsigned char recalcSignature[]={0x48,0x89,0x74,0x24,0x20,0x41,0x56,0x48,0x83,0xEC,0x50};
-    if(std::memcmp((void*)(base+0x438870),signature,sizeof(signature))||
-       std::memcmp((void*)(base+0x437F10),recalcSignature,sizeof(recalcSignature))){
+    if(std::memcmp((void*)(base+build->setMaxHp),signature,sizeof(signature))||
+       std::memcmp((void*)(base+build->recalcHp),recalcSignature,sizeof(recalcSignature))){
         log("UNSUPPORTED max HP setter signature");return 0;
     }
     if(MH_Initialize()!=MH_OK||
-       MH_CreateHook((void*)(base+0x438870),(void*)hookedSetMax,(void**)&originalSetMax)!=MH_OK||
-       MH_CreateHook((void*)(base+0x437F10),(void*)hookedRecalc,(void**)&originalRecalc)!=MH_OK||
+       MH_CreateHook((void*)(base+build->setMaxHp),(void*)hookedSetMax,(void**)&originalSetMax)!=MH_OK||
+       MH_CreateHook((void*)(base+build->recalcHp),(void*)hookedRecalc,(void**)&originalRecalc)!=MH_OK||
        MH_EnableHook(MH_ALL_HOOKS)!=MH_OK){
         log("Could not hook HP stat functions; plugin inactive");return 0;
     }
-    log("CrimsonPool 0.1.4 ready; launchmod_eldenring.bat; timestamp=%08x",nt->FileHeader.TimeDateStamp);
+    log("CrimsonPool 0.1.4 ready; game %s; timestamp=%08x",build->version,nt->FileHeader.TimeDateStamp);
     while(true){
         enabled.store(GetPrivateProfileIntW(L"CrimsonPool",L"Enabled",1,iniPath)!=0);
         tick();

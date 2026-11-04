@@ -1,4 +1,4 @@
-// ER 1.17.1: combine missing, shop-unlocked smithing stones with native upgrade cost.
+// Verified ER builds (GameBuild.hpp): combine missing, shop-unlocked smithing stones with native upgrade cost.
 // No inventory injection, save editing, or global material/price parameter writes.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -10,8 +10,10 @@
 #include <cwchar>
 #include "MinHook.h"
 #include "QuoteCore.hpp"
+#include "../GameBuild.hpp"
 using P=uintptr_t;
 static P base=0;
+static const GameBuild::Build* build=nullptr;
 static HANDLE logFile=INVALID_HANDLE_VALUE;
 template<class T> static T read(P p,T fallback={}) {
     __try { return p>=0x10000 ? *reinterpret_cast<T*>(p) : fallback; }
@@ -25,14 +27,14 @@ static void report(const char* fmt,...) {
     strcat_s(line,"\r\n"); DWORD done; WriteFile(logFile,line,(DWORD)strlen(line),&done,nullptr);
 }
 static P gameData() {
-    P pg=read<P>(read<P>(base+0x3D61F98)+8);
-    P world=read<P>(base+0x3D69FF8), player=read<P>(read<P>(world+0x10EF8));
+    P pg=read<P>(read<P>(base+build->gameDataMan)+8);
+    P world=read<P>(base+build->worldChrMan), player=read<P>(read<P>(world+0x10EF8));
     unsigned level=read<unsigned>(pg+0x68);
     return pg && player && read<P>(player+0x580)==pg && level>=1 && level<=713 ? pg : 0;
 }
 static bool flagEnabled(uint32_t flag) {
     // Read-only event tree traversal; layout independently checked on this executable.
-    P man=read<P>(base+0x3D6C4B8);
+    P man=read<P>(base+build->eventFlagMan);
     if(read<unsigned>(man+0x1c)!=1000 || read<unsigned>(man+0x20)!=125) return false;
     P node=read<P>(read<P>(man+0x38)+8);
     unsigned group=flag/1000;
@@ -56,7 +58,7 @@ static bool flagEnabled(uint32_t flag) {
     return false;
 }
 static P shopRow(int id) {
-    P repo=read<P>(base+0x3D85F58), e=read<P>(repo+0x88+0x48ull*27);
+    P repo=read<P>(base+build->soloParamRepository), e=read<P>(repo+0x88+0x48ull*27);
     e=read<P>(read<P>(e+0x80)+0x80);
     int count=read<uint16_t>(e+0xa);
     if(!e || count<1 || count>60000) return 0;
@@ -152,7 +154,7 @@ static Message nativeMessage=nullptr;
 static void releaseOperation(P& operation) {
     if(!operation) return;
     using Dec=int(*)(P);
-    if(((Dec)(base+0x1ebc070))(operation+8)==1) {
+    if(((Dec)(base+build->releaseRef))(operation+8)==1) {
         using Destroy=void(*)(P);
         ((Destroy)read<P>(read<P>(operation)))(operation);
     }
@@ -212,8 +214,10 @@ static DWORD WINAPI worker(void*) {
     wchar_t* slash=wcsrchr(path,L'\\'); if(!slash) return 0; slash[1]=0;
     wcscat_s(path,L"AutoSmithStones.log");
     logFile=CreateFileW(path,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base; auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418 || nt->OptionalHeader.SizeOfImage!=0x05E0DA00) { report("unsupported executable; disabled"); return 0; }
+    build=GameBuild::detect(base);
+    if(!build) { report("unsupported executable; disabled"); return 0; }
+    const P buildAt=base+build->smithBuild, payAt=base+build->smithPay, countAt=base+build->smithCount, confirmAt=base+build->smithConfirm;
+    const P popupAt=base+build->smithPopup, composeAt=base+build->smithCompose, messageAt=base+build->smithMessage;
     const unsigned char buildSig[]{0x48,0x8b,0xc4,0x48,0x89,0x48,0x08,0x55,0x57,0x41,0x56,0x48,0x8d,0x68,0xa1};
     const unsigned char paySig[]{0x40,0x55,0x56,0x57,0x48,0x8b,0xec,0x48,0x83,0xec,0x30};
     const unsigned char countSig[]{0x40,0x53,0x48,0x83,0xec,0x20};
@@ -223,21 +227,21 @@ static DWORD WINAPI worker(void*) {
     const unsigned char messageSig[]{0x48,0x89,0x4c,0x24,0x08,0x53,0x48,0x83,0xec,0x40};
     // Wait for Steam's unpacked code; never patch an unmatched address.
     for(int i=0;i<120;++i) {
-        if(bytesMatch(base+0x7879c0,buildSig,sizeof(buildSig)) && bytesMatch(base+0x786ce0,paySig,sizeof(paySig)) && bytesMatch(base+0x785f90,countSig,sizeof(countSig))) break;
+        if(bytesMatch(buildAt,buildSig,sizeof(buildSig)) && bytesMatch(payAt,paySig,sizeof(paySig)) && bytesMatch(countAt,countSig,sizeof(countSig))) break;
         Sleep(500);
     }
-    if(!bytesMatch(base+0x7879c0,buildSig,sizeof(buildSig)) || !bytesMatch(base+0x786ce0,paySig,sizeof(paySig)) || !bytesMatch(base+0x785f90,countSig,sizeof(countSig))) { report("native signature mismatch; disabled"); return 0; }
-    if(!bytesMatch(base+0x79ded0,confirmSig,sizeof(confirmSig)) || !bytesMatch(base+0x79e420,popupSig,sizeof(popupSig)) ||
-       !bytesMatch(base+0x7a8a30,composeSig,sizeof(composeSig)) || !bytesMatch(base+0x760a20,messageSig,sizeof(messageSig))) { report("native dialog signature mismatch; disabled"); return 0; }
-    nativeCount=(Count)(base+0x785f90);
-    nativePopup=(Popup)(base+0x79e420); nativeCompose=(Compose)(base+0x7a8a30); nativeMessage=(Message)(base+0x760a20);
-    if(MH_Initialize()!=MH_OK || MH_CreateHook((void*)(base+0x7879c0),hookedBuild,(void**)&originalBuild)!=MH_OK ||
-       MH_CreateHook((void*)(base+0x786ce0),hookedPay,(void**)&originalPay)!=MH_OK ||
-       MH_CreateHook((void*)(base+0x79ded0),hookedConfirm,(void**)&originalConfirm)!=MH_OK) { report("hook setup failed; disabled"); return 0; }
-    MH_QueueEnableHook((void*)(base+0x7879c0)); MH_QueueEnableHook((void*)(base+0x786ce0));
-    MH_QueueEnableHook((void*)(base+0x79ded0));
+    if(!bytesMatch(buildAt,buildSig,sizeof(buildSig)) || !bytesMatch(payAt,paySig,sizeof(paySig)) || !bytesMatch(countAt,countSig,sizeof(countSig))) { report("native signature mismatch; disabled"); return 0; }
+    if(!bytesMatch(confirmAt,confirmSig,sizeof(confirmSig)) || !bytesMatch(popupAt,popupSig,sizeof(popupSig)) ||
+       !bytesMatch(composeAt,composeSig,sizeof(composeSig)) || !bytesMatch(messageAt,messageSig,sizeof(messageSig))) { report("native dialog signature mismatch; disabled"); return 0; }
+    nativeCount=(Count)countAt;
+    nativePopup=(Popup)popupAt; nativeCompose=(Compose)composeAt; nativeMessage=(Message)messageAt;
+    if(MH_Initialize()!=MH_OK || MH_CreateHook((void*)buildAt,hookedBuild,(void**)&originalBuild)!=MH_OK ||
+       MH_CreateHook((void*)payAt,hookedPay,(void**)&originalPay)!=MH_OK ||
+       MH_CreateHook((void*)confirmAt,hookedConfirm,(void**)&originalConfirm)!=MH_OK) { report("hook setup failed; disabled"); return 0; }
+    MH_QueueEnableHook((void*)buildAt); MH_QueueEnableHook((void*)payAt);
+    MH_QueueEnableHook((void*)confirmAt);
     if(MH_ApplyQueued()!=MH_OK) { report("hook enable failed; disabled"); return 0; }
-    report("AutoSmithStones 0.2.0 ready; native detail confirmation before reinforcement");
+    report("AutoSmithStones 0.2.0 ready; game %s; native detail confirmation before reinforcement",build->version);
     return 0;
 }
 BOOL WINAPI DllMain(HINSTANCE module,DWORD reason,LPVOID) {

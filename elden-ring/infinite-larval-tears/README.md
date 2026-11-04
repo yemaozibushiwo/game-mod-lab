@@ -8,7 +8,7 @@
 
 可分享 `dist/elden-ring/InfiniteLarvalTears-0.1.0.zip`。接收者需已有 Elden Mod Loader（只创建 mods 文件夹不会让原版游戏加载 DLL），并用离线模组启动方式运行。压缩包附有说明和 MinHook 许可证，不含游戏资源或存档。已有加载器时，只复制 DLL 即可。
 
-支持当前核验的艾尔登法环 1.17.1 x64 EXE（PE 时间戳 `6A96B418`、镜像大小 `05E0DA00`）。版本或关键机器码不匹配会停止拦截，并写入 `mods/InfiniteLarvalTears.log`。
+支持核验过的艾尔登法环 x64 EXE：1.17.1（PE 时间戳 `6A96B418`、镜像大小 `05E0DA00`）和 2026-10-20 更新后的 2.7.2.0（`6AABF7E7`、`05DFD600`），地址见 [`GameBuild.hpp`](../GameBuild.hpp)。版本或关键机器码不匹配会停止拦截，并写入 `mods/InfiniteLarvalTears.log`。
 
 默认开启，不需要 INI。可选把 `.ini.example` 改名为 `InfiniteLarvalTears.ini` 放在 DLL 旁，设置 `[InfiniteLarvalTears] Enabled=0` 停用；独立配置窗口也提供开关。完全卸载时退出游戏，再移除 DLL。
 

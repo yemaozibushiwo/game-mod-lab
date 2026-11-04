@@ -1,5 +1,17 @@
 # 模组开发现场笔记
 
+## 法环：2026-10-20 游戏更新后的迁移（EXE 2.7.2.0）
+
+Steam 于 2026-10-20 20:42 把 `eldenring.exe` 更新为文件版本 2.7.2.0（PE 时间戳 `6AABF7E7`、映像大小 `05DFD600`），同时更新 `regulation.bin`（`11711000` → `11730034`）、Data0 和 Data3。本仓库 6 个 DLL 与 Quest Next 都只认 1.17.1 的时间戳，启动时写下 `unsupported executable` 后不安装钩子；第三方 AutoRecovery、DisableRuneLoss、NoWeight、PermanentBuff、UnlockTheFps 用特征码扫描，当天仍正常打补丁。
+
+旧 EXE 没有任何副本，C 盘卷影副本也不含游戏所在的 D 盘。迁移依据是 `build/auto-smith/text-live.bin` 与 `pdata-live.bin`：2026-10-02 从运行中的 1.17.1 进程导出的 `.text` 和函数表。注意转储时 CrimsonPool、InfiniteFP 已挂钩，`0x438870`、`0x437F10`、`0x438900` 开头是 MinHook 的 `jmp`；这三处改用源码中的原始签名核对。对每个目标取旧函数并屏蔽 RIP 位移和调用目标后到新 `.text` 搜索，再用相邻函数的统一偏移交叉确认（0x43xxxx 区 +0x90，0x7xxxxx–0x8xxxxx 区 +0x4B0，ESD 区 +0x1730，0x1EBC 区 +0x16F0，0x256330 不变）。21 个函数除跳转表数据外逐指令一致。4 个全局单例各由 12 处代码引用一致指向新地址，均 +0x3020；Quest Next 上游参数表特征码独立解析出同一个 SoloParamRepository。随机抽查 400 个旧函数，386 个在新版中逐指令一致，其余为转储时已挂钩或少量改动，未见大面积结构变化。
+
+地址集中到 `elden-ring/GameBuild.hpp`，按时间戳与映像大小精确选择 1.17.1 或 2.7.2.0，加载时仍逐处比对机器码；WeaponBuildSort 读取 GameDataMan 的小函数按版本计算 RIP 位移后比对。Quest Next 的版本门同样放行两版。构建测试通过：泪滴幼体 216 + 221 项、武器排序 1297 项、锻造石 16 项；源码中全部 21 处签名在新 EXE 的对应地址逐字节匹配。
+
+新官方参数包与旧 `mod/regulation.bin` 相比，194 个参数文件中只有 `Bullet.param`（同布局、同行 ID）和本仓库新增的地图标记不同；新版官方的 472 行 `WorldMapPointParam` 与旧版逐单元格一致。用 `MergeNativeMap` 以新官方参数包为底、移植原 3125 行地图参数，得到版本 `11730034`、SHA-256 `DB08697B…8A18617` 的新参数包，自检其余 193 个文件与官方逐字节一致。旧参数包若继续使用，会撤销本次 `Bullet.param` 改动，且与此前“存档损毁”提示的版本不一致情形同类。`mod/` 中其余覆盖文件（16 个隐藏墙模型、`common_func` 与 `m16` 事件、`m00` 对话脚本、4 个 DLC 文本包、世界地图界面）在新版中的原版与 1.17.1 逐字节相同，继续使用；多段跳基础脚本 `c0000.hks` 也未变化。模组管理器的地图开关快照同步更新为新参数包（开）与新官方参数包（关），否则关闭地图标记会写回 1.17.1 原版参数包。
+
+2026-10-21 在游戏关闭时安装 7 个 DLL、新参数包和管理器快照并核对哈希；之前的存档、`CrimsonPoolState.ini`、旧 DLL、旧参数包与管理器配置备份在 `D:\EldenRing-Save-Recovery\2026-10-21-141919-before-er-2.7.2.0-port`。新版 EXE 副本保存在忽略的 `build/er-exe/2.7.2.0/`，供下次更新对比。以上均为静态核对，2.7.2.0 下的游戏内效果尚待启动确认。
+
 ## 法环：独立泪滴幼体无限使用（2026-10-03）
 
 用户要求可直接复制到 `Game/mods` 并分享的独立 DLL，新增 `InfiniteLarvalTears` 0.1.0。已静态链接 C++ 运行库和 MinHook，导入依赖仅 KERNEL32.dll。已有 Elden Mod Loader 时只复制 DLL 即可；无需参数包、对话资源覆盖或其他本仓库插件。默认开启，DLL 同目录可选 INI 与独立配置窗口可停用。

@@ -6,6 +6,7 @@
 #include <cwchar>
 #include "MinHook.h"
 #include "TearCore.hpp"
+#include "../GameBuild.hpp"
 
 using P=uintptr_t;
 static HANDLE logFile=INVALID_HANDLE_VALUE;
@@ -52,18 +53,19 @@ static DWORD WINAPI worker(void* instance) {
     wcscat_s(path,L"InfiniteLarvalTears.log");
     logFile=CreateFileW(path,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
     P base=(P)GetModuleHandleW(nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base; auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418 || nt->OptionalHeader.SizeOfImage!=0x05E0DA00) {
-        report("Unsupported executable; inactive (requires verified ER 1.17.1 build)"); return 0;
+    const GameBuild::Build* build=GameBuild::detect(base);
+    if(!build) {
+        report("Unsupported executable; inactive (requires a verified ER build)"); return 0;
     }
     enabled.store(GetPrivateProfileIntW(L"InfiniteLarvalTears",L"Enabled",1,iniPath)!=0);
     const unsigned char signature[]{0x48,0x89,0x5c,0x24,0x10,0x48,0x89,0x6c,0x24,0x18,0x48,0x89,0x74,0x24,0x20,0x57,0x41,0x56,0x41,0x57,0x48,0x83,0xec,0x40};
-    P target=base+0x208ad90;
+    P target=base+build->esdArguments;
     // Steam unpacks executable code during startup; no unmatched address is patched.
     for(int attempt=0;attempt<120 && !matches(target,signature,sizeof(signature));++attempt) Sleep(500);
     if(!matches(target,signature,sizeof(signature))) { report("ESD argument builder signature mismatch; inactive"); return 0; }
-    const unsigned char call[]{0xe8,0x36,0x06,0x00,0x00};
-    if(!matches(base+0x208a755,call,sizeof(call))) { report("ESD entry call site mismatch; inactive"); return 0; }
+    int32_t rel=int32_t(build->esdArguments-(build->esdArgumentsCall+5));
+    unsigned char call[5]{0xe8}; memcpy(call+1,&rel,4);
+    if(!matches(base+build->esdArgumentsCall,call,sizeof(call))) { report("ESD entry call site mismatch; inactive"); return 0; }
     MH_STATUS initialized=MH_Initialize();
     if((initialized!=MH_OK && initialized!=MH_ERROR_ALREADY_INITIALIZED) ||
        MH_CreateHook((void*)target,(void*)hookedFill,(void**)&originalFill)!=MH_OK) {

@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cwchar>
+#include "GameBuild.hpp"
 
 using P = uintptr_t;
 template<typename T> static bool read(P p, T& value) {
@@ -19,9 +20,7 @@ static bool writeFlag(P address, unsigned char value) {
 }
 static DWORD WINAPI worker(void*) {
     P base=(P)GetModuleHandleW(nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base;
-    auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418 || nt->OptionalHeader.SizeOfImage!=0x05E0DA00) return 0;
+    const GameBuild::Build* build=GameBuild::detect(base);
     wchar_t root[MAX_PATH]; GetModuleFileNameW(nullptr,root,MAX_PATH);
     wchar_t* slash=wcsrchr(root,L'\\'); if(!slash) return 0; slash[1]=0;
     wchar_t logPath[MAX_PATH]; wcscpy_s(logPath,root); wcscat_s(logPath,L"GreatRuneAlways.log");
@@ -32,14 +31,15 @@ static DWORD WINAPI worker(void*) {
         int size=snprintf(line,sizeof(line),"%02d:%02d:%02d %s; goods=%u\r\n",now.wHour,now.wMinute,now.wSecond,reason,id);
         DWORD done; WriteFile(log,line,(DWORD)size,&done,nullptr);
     };
+    if(!build) { report("Unsupported executable; inactive",0); return 0; }
     report("GreatRuneAlways ready",0);
     P owned=0; unsigned previous=0;
     for(;;) {
         P world=0,net=0,player=0,man=0,pg=0,playerPg=0;
         unsigned rune=0,level=0;
         unsigned char active=0;
-        bool valid=read(base+0x3D69FF8,world) && world && read(world+0x10EF8,net) && net && read(net,player) && player &&
-                   read(base+0x3D61F98,man) && man && read(man+8,pg) && pg &&
+        bool valid=read(base+build->worldChrMan,world) && world && read(world+0x10EF8,net) && net && read(net,player) && player &&
+                   read(base+build->gameDataMan,man) && man && read(man+8,pg) && pg &&
                    read(player+0x580,playerPg) && playerPg==pg &&
                    read(pg+0x68,level) && level>=1 && level<=713 &&
                    read(pg+0xFF,active) && active<=1 && read(pg+0x5C0,rune);

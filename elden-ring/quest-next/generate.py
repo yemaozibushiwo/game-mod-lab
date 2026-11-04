@@ -188,7 +188,11 @@ static std::string get_steam_language()
     dll = dll.replace(needle, '''    auto game = reinterpret_cast<unsigned char *>(GetModuleHandleW(nullptr));
     auto dos = reinterpret_cast<IMAGE_DOS_HEADER *>(game);
     auto nt = reinterpret_cast<IMAGE_NT_HEADERS64 *>(game + dos->e_lfanew);
-    if (nt->FileHeader.TimeDateStamp != 0x6A96B418 || nt->OptionalHeader.SizeOfImage != 0x05E0DA00) {
+    // Same builds as elden-ring/GameBuild.hpp; the four upstream AOBs were checked on each.
+    bool verified =
+        (nt->FileHeader.TimeDateStamp == 0x6A96B418 && nt->OptionalHeader.SizeOfImage == 0x05E0DA00) ||  // 1.17.1
+        (nt->FileHeader.TimeDateStamp == 0x6AABF7E7 && nt->OptionalHeader.SizeOfImage == 0x05DFD600);    // 2.7.2.0
+    if (!verified) {
         spdlog::error("Quest Next: unsupported executable; no hooks installed");
         return;
     }

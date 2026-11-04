@@ -11,6 +11,19 @@
     "coreAndSession": 1297,
     "compiled": true
   },
-  "outputSha256": "7A3373B1D764181C2FA72FFEF1F5A5807CC3E8BFCCD6EB96BD282422870BD3E3",
-  "regulationSha256": "E64CB10BA20529775BE0B497430B50F8BC9C484B3BCD78B8C76AE32367EB51FA"
+  "outputSha256": "72AF4DC7852BF1C1A7BD777AA779682C04DAA110B18F828E93670E02CB4FB800",
+  "regulationSha256": "E64CB10BA20529775BE0B497430B50F8BC9C484B3BCD78B8C76AE32367EB51FA",
+  "supportedBuilds": [
+    {
+      "gameVersion": "1.17.1",
+      "peTimestamp": "6A96B418",
+      "sizeOfImage": "05E0DA00"
+    },
+    {
+      "gameVersion": "2.7.2.0",
+      "peTimestamp": "6AABF7E7",
+      "sizeOfImage": "05DFD600"
+    }
+  ],
+  "buildPort": "2026-10-21: addresses moved to elden-ring/GameBuild.hpp. 2.7.2.0 targets mapped from the 1.17.1 live code dump; all native signatures matched in the 2.7.2.0 EXE. Gameplay on 2.7.2.0 not yet verified."
 }

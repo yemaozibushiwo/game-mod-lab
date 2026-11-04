@@ -12,8 +12,9 @@
 将 InfiniteLarvalTears.ini.example 改名为 InfiniteLarvalTears.ini，放在 DLL 旁。
 将 [InfiniteLarvalTears] 下的 Enabled 改为 0 可停用，1 为开启。
 
-支持已核验的艾尔登法环 1.17.1 Windows x64 EXE：
-PE 时间戳 6A96B418，镜像大小 05E0DA00。
+支持已核验的艾尔登法环 Windows x64 EXE：
+1.17.1（PE 时间戳 6A96B418，镜像大小 05E0DA00）；
+2.7.2.0（2026-10-20 更新，PE 时间戳 6AABF7E7，镜像大小 05DFD600）。
 不匹配的 EXE 或钩子位置不会修改游戏。
 加载状态记录在 DLL 旁的 InfiniteLarvalTears.log。
 

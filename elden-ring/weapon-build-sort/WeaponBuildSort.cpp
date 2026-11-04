@@ -1,4 +1,4 @@
-// Native extra sort choice for the verified ER 1.17.1 executable.
+// Native extra sort choice for the verified ER executables listed in GameBuild.hpp.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -10,8 +10,10 @@
 #include <cwchar>
 #include "MinHook.h"
 #include "SortCore.hpp"
+#include "../GameBuild.hpp"
 using P=uintptr_t;
 static P base=0;
+static const GameBuild::Build* build=nullptr;
 static HANDLE logFile=INVALID_HANDLE_VALUE;
 template<class T> static T read(P p,T fallback={}) {
     __try { return p>=0x10000 ? *reinterpret_cast<T*>(p) : fallback; }
@@ -146,21 +148,27 @@ static P hookedProperty(P wrapper,P output,int property) {
     if(property!=BuildSort::property) return originalProperty(wrapper,output,property);
     return nativeInteger(output,property,weaponKey(wrapper));
 }
-struct Binding { unsigned rva; const char* signature; void* detour; void** original; };
+struct Binding { uint32_t GameBuild::Build::* rva; const char* signature; void* detour; void** original; };
 static Binding bindings[]{
-    {0x8501b0,"\x40\x53\x48\x83\xec\x20\x48\x8b\xda\x8b\x51\x08",(void*)hookedList,(void**)&originalList},
-    {0x7617c0,"\x48\x89\x4c\x24\x08\x53\x48\x83\xec\x40\x48\xc7",(void*)hookedMessage,(void**)&originalMessage},
-    {0x8f9190,"\x48\x89\x5c\x24\x10\x48\x89\x6c\x24\x18\x56\x57",(void*)hookedSelect,(void**)&originalSelect},
-    {0x81b900,"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48",(void*)hookedConfig,(void**)&originalConfig},
-    {0x86f040,"\x48\x8b\xc4\x55\x56\x57\x41\x54\x41\x55\x41\x56",(void*)hookedProperty,(void**)&originalProperty},
-    {0x86ecf0,"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\xc7\x01",nullptr,nullptr},
-    {0x874c70,"\x48\x89\x4c\x24\x08\x53\x48\x83\xec\x30\x48\xc7",nullptr,nullptr},
-    {0x256330,"\x48\x8b\x05\x61\xbc\xb0\x03\x48\x8b\x40\x60\xc3",nullptr,nullptr}
+    {&GameBuild::Build::sortList,"\x40\x53\x48\x83\xec\x20\x48\x8b\xda\x8b\x51\x08",(void*)hookedList,(void**)&originalList},
+    {&GameBuild::Build::sortMessage,"\x48\x89\x4c\x24\x08\x53\x48\x83\xec\x40\x48\xc7",(void*)hookedMessage,(void**)&originalMessage},
+    {&GameBuild::Build::sortSelect,"\x48\x89\x5c\x24\x10\x48\x89\x6c\x24\x18\x56\x57",(void*)hookedSelect,(void**)&originalSelect},
+    {&GameBuild::Build::sortConfig,"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48",(void*)hookedConfig,(void**)&originalConfig},
+    {&GameBuild::Build::sortProperty,"\x48\x8b\xc4\x55\x56\x57\x41\x54\x41\x55\x41\x56",(void*)hookedProperty,(void**)&originalProperty},
+    {&GameBuild::Build::sortLookup,"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\xc7\x01",nullptr,nullptr},
+    {&GameBuild::Build::sortSetInteger,"\x48\x89\x4c\x24\x08\x53\x48\x83\xec\x30\x48\xc7",nullptr,nullptr},
+    // mov rax,[rip+GameDataMan]; mov rax,[rax+60h]; ret -- displacement filled in per build
+    {&GameBuild::Build::configOwner,"\x48\x8b\x05\0\0\0\0\x48\x8b\x40\x60\xc3",nullptr,nullptr}
 };
+static P address(const Binding& binding) { return base+build->*binding.rva; }
 static bool signaturesMatch() {
     for(auto& binding:bindings) {
+        char expected[12]; memcpy(expected,binding.signature,12);
+        if(binding.rva==&GameBuild::Build::configOwner) {
+            int32_t rel=int32_t(build->gameDataMan-(build->configOwner+7)); memcpy(expected+3,&rel,4);
+        }
         char actual[12]{}; SIZE_T done=0;
-        if(!ReadProcessMemory(GetCurrentProcess(),(void*)(base+binding.rva),actual,12,&done) || done!=12 || memcmp(actual,binding.signature,12)) return false;
+        if(!ReadProcessMemory(GetCurrentProcess(),(void*)address(binding),actual,12,&done) || done!=12 || memcmp(actual,expected,12)) return false;
     }
     return true;
 }
@@ -170,22 +178,22 @@ static DWORD WINAPI worker(void*) {
     wchar_t* slash=wcsrchr(path,L'\\'); if(!slash) return 0; slash[1]=0;
     wcscat_s(path,L"WeaponBuildSort.log");
     logFile=CreateFileW(path,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base; auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418 || nt->OptionalHeader.SizeOfImage!=0x05E0DA00) { report("unsupported executable; disabled"); return 0; }
+    build=GameBuild::detect(base);
+    if(!build) { report("unsupported executable; disabled"); return 0; }
     for(int i=0;i<120 && !signaturesMatch();++i) Sleep(500);
     if(!signaturesMatch()) { report("native signature mismatch; disabled"); return 0; }
-    nativeLookup=(Lookup)(base+0x86ecf0); nativeInteger=(SetInteger)(base+0x874c70); nativeOwner=(ConfigOwner)(base+0x256330);
+    nativeLookup=(Lookup)(base+build->sortLookup); nativeInteger=(SetInteger)(base+build->sortSetInteger); nativeOwner=(ConfigOwner)(base+build->configOwner);
     if(MH_Initialize()!=MH_OK) { report("hook initialization failed; disabled"); return 0; }
     for(auto& binding:bindings) if(binding.detour) {
-        if(MH_CreateHook((void*)(base+binding.rva),binding.detour,binding.original)!=MH_OK) {
-            MH_Uninitialize(); report("hook creation failed rva=%x; disabled",binding.rva); return 0;
+        if(MH_CreateHook((void*)address(binding),binding.detour,binding.original)!=MH_OK) {
+            MH_Uninitialize(); report("hook creation failed rva=%x; disabled",build->*binding.rva); return 0;
         }
-        MH_QueueEnableHook((void*)(base+binding.rva));
+        MH_QueueEnableHook((void*)address(binding));
     }
     if(MH_ApplyQueued()!=MH_OK) {
         MH_DisableHook(MH_ALL_HOOKS); MH_Uninitialize(); report("hook activation failed; disabled"); return 0;
     }
-    report("WeaponBuildSort 0.1.0 ready; session-only extra weapon sort choice");
+    report("WeaponBuildSort 0.1.0 ready; game %s; session-only extra weapon sort choice",build->version);
     return 0;
 }
 BOOL WINAPI DllMain(HINSTANCE module,DWORD reason,LPVOID) {

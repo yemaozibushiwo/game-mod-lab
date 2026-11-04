@@ -7,9 +7,11 @@
 #include <cstring>
 #include <cwchar>
 #include "MinHook.h"
+#include "GameBuild.hpp"
 
 using P = uintptr_t;
 static P base = 0;
+static const GameBuild::Build* build=nullptr;
 static HANDLE logFile = INVALID_HANDLE_VALUE;
 static wchar_t iniPath[MAX_PATH]{};
 static std::atomic<P> activeData{0};
@@ -32,7 +34,7 @@ static void log(const char* text, int a=0, int b=0) {
     DWORD done; WriteFile(logFile,line,(DWORD)std::strlen(line),&done,nullptr);
 }
 static P player() {
-    P world=read<P>(base+0x3D69FF8);
+    P world=read<P>(base+build->worldChrMan);
     P net=world?read<P>(world+0x10EF8):0;
     return net?read<P>(net):0;
 }
@@ -62,20 +64,19 @@ static DWORD WINAPI worker(void*) {
     wchar_t logPath[MAX_PATH]; wcscpy_s(logPath,root); wcscat_s(logPath,L"InfiniteFP.log");
     logFile=CreateFileW(logPath,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,
                         nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    auto dos=(IMAGE_DOS_HEADER*)base;
-    auto nt=(IMAGE_NT_HEADERS64*)(base+dos->e_lfanew);
-    if(nt->FileHeader.TimeDateStamp!=0x6A96B418||nt->OptionalHeader.SizeOfImage!=0x05E0DA00) {
+    build=GameBuild::detect(base);
+    if(!build) {
         log("Unsupported Elden Ring executable"); return 0;
     }
     constexpr unsigned char signature[]={
         0x48,0x89,0x5C,0x24,0x18,0x48,0x89,0x74,0x24,0x20,0x89,0x54,0x24,0x10,0x57
     };
-    if(std::memcmp((void*)(base+0x438900),signature,sizeof(signature))) {
+    if(std::memcmp((void*)(base+build->setFp),signature,sizeof(signature))) {
         log("FP setter signature mismatch; inactive"); return 0;
     }
     if(MH_Initialize()!=MH_OK||
-       MH_CreateHook((void*)(base+0x438900),(void*)hookedSetFP,(void**)&originalSetFP)!=MH_OK||
-       MH_EnableHook((void*)(base+0x438900))!=MH_OK) {
+       MH_CreateHook((void*)(base+build->setFp),(void*)hookedSetFP,(void**)&originalSetFP)!=MH_OK||
+       MH_EnableHook((void*)(base+build->setFp))!=MH_OK) {
         log("Could not hook FP setter; inactive"); return 0;
     }
     log("InfiniteFP 0.1.0 ready");

@@ -17,8 +17,9 @@ tutorial=0
 pawn=obj{AttributeSetBase=attrs,GetFullName=function() return 'player1' end,
  AbilitySystemComponent={GetGameplayTagCount=function() return tutorial end},
  ['Health Post Func']=function() end}
-pc=obj{Pawn=pawn,CheatManager=obj{GM_SetHealth=function(_,n)
- attrs.Health.CurrentValue=n; attrs.Health.BaseValue=n end}}
+-- The November update leaves GM_SetHealth callable but does not change HP.
+-- Any accidental dependence on the command must fail the conversion assertions.
+pc=obj{Pawn=pawn,CheatManager=obj{GM_SetHealth=function() end}}
 package.preload.UEHelpers=function() return {GetPlayerController=function() return pc end} end
 info={CurrentTime=3,DisplayTime=3,CurrentLevel=0,
  SetCurrentTime=function(self,n) self.CurrentTime=n end,
@@ -85,5 +86,10 @@ for i=1,20 do loop() end; eq(attrs.Health.CurrentValue,442.8)
 -- Additional same-frame damage below the native clamp is still kept.
 attrs.Health_Max.CurrentValue=120; attrs.Health.CurrentValue=110
 loop(); eq(attrs.Health_Max.CurrentValue,456); eq(attrs.Health.CurrentValue,410)
+-- Conversion also works before/without a CheatManager being constructed.
+pc.CheatManager=nil
+attrs.Health.CurrentValue=200; info.CurrentTime=1
+loop(); eq(attrs.Health.CurrentValue,284); eq(attrs.Health.BaseValue,284); eq(info.CurrentTime,0)
+for i=1,20 do loop() end; eq(attrs.Health.CurrentValue,284)
 ''')
 print('PASS: conversion, damage, refill, death, tutorial, stat rebuild, upgraded normal/conditional heal, capacity, rollback, HUD density/reset')

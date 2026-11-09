@@ -1,4 +1,4 @@
-# Mod Lab 预览与配置
+# Game Mod Lab 预览与配置
 
 独立 Windows 窗口，双击仓库根目录的 `预览与配置.cmd` 或 `dist/mod-manager/ModManager.exe`，无需启动游戏。可选运行 `Install-Shortcut.ps1` 创建桌面入口。使用 Windows 自带的 .NET Framework 4.x，无需浏览器或额外安装运行时。
 
@@ -10,7 +10,7 @@ INI 插件只更新对应 `Enabled`，保留其他设置。无 INI 的 DLL 通�
 
 地图类别选择存储在角色存档中，需在游戏赐福的「地图标记设置」调整；本窗口提供地图标记的总开关，保留分类存档选择。不会读取或修改角色存档。插件的「已开启」表示已配置加载，不代表当前游戏内效果已验证。
 
-每次应用在 `.modlab/backups/<时间与唯一编号>/` 保存修改前文件和 `transaction.json`。写入失败自动回滚。此目录含本机游戏资源，不应提交或分发。本机首次登记的资源快照约占 6 MB；可以通过界面打开备份目录。游戏路径选择保存在 `%LOCALAPPDATA%/FromSoftwareModLab/settings.json`。
+每次应用在 `.modlab/backups/<时间与唯一编号>/` 保存修改前文件和 `transaction.json`。写入失败自动回滚。此目录含本机游戏资源，不应提交或分发。本机首次登记的资源快照约占 6 MB；可以通过界面打开备份目录。游戏路径选择保存在 `%LOCALAPPDATA%/GameModLab/settings.json`。首次读取时若新位置没有有效配置，会兼容读取旧的 `%LOCALAPPDATA%/FromSoftwareModLab/settings.json`；下次手动更改游戏目录时写入新位置，旧文件保留。
 
 构建和后端回归：
 
@@ -20,4 +20,4 @@ $process = Start-Process .\dist\mod-manager\ModManager.exe -ArgumentList '--self
 Get-Content D:\Temp\mod-manager-tests.txt
 ```
 
-检查覆盖 INI 其他字段保留、DLL 和资源开关往返、运行中阻止写入、写入失败回滚、路径越界和外部文件修改保护。`--preview <绝对PNG路径>` 可绘制真实 WinForms 窗口布局用于检查。
+检查覆盖旧设置兼容、INI 其他字段保留、DLL 和资源开关往返、运行中阻止写入、写入失败回滚、路径越界和外部文件修改保护。`--preview <绝对PNG路径>` 可绘制真实 WinForms 窗口布局用于检查。

@@ -1,0 +1,21 @@
+{
+  "version": "0.1.1",
+  "gameBuild": "CL-302256_JKS-17280",
+  "exeSha256": "4415933CE33476F14C837ABB61A1B60AF8B78CD81783896501913A7AAC69E423",
+  "date": "2026-11-05",
+  "coreTests": "900 level combinations plus conservation, insufficient resources, cap, rollback and slot detection passed",
+  "nativeMainRoundTrip": "IronBlade 11 -> Tang 11 -> IronBlade 11; all inventory and levels restored; dust 10315",
+  "nativeShaRoundTrip": "UnnamedBow 9 -> MiaoShouFeiDao 9 -> UnnamedBow 9; inventory and levels restored",
+  "uiRoundTrip": "Equipment menu replacement verified: Tang level 1 -> 11, displayed damage 200 -> 400; reverse restored original inventory and levels",
+  "installed": true,
+  "startupVerified": true,
+  "backup": "D:\\Code\\game-mod-lab\\backups\\PBZ-weapon-transfer-20261105-225733",
+  "limitations": [
+    "Not every weapon, gamepad binding, map transition or story-forced loadout tested",
+    "Refund talisman bypass applies to automatic transfers, not the original manual downgrade menu"
+  ],
+  "installBackup": "D:/Code/game-mod-lab/backups/PBZ-weapon-transfer-install-20261105-233800",
+  "slot2Regression": "PASS: both slot positions with level-1 donor and level-11 companion, existing target upgrades, insufficient funds, no funds, rollback; inventory and currency conserved",
+  "slot2Diagnosis": "Current loadout had ZhanMaBlade level 11 and SnakeDual level 1; all unequipped main weapons level 1. Old policy returned early for level-1 donor.",
+  "slot2UserVerification": "2026-11-05: user confirmed second slot works normally after 0.1.1 installation and restart."
+}

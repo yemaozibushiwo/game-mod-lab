@@ -1,12 +1,12 @@
 -- PBZ CL-301524_JKS-17219 / UE4SS 1195.
 -- Only press the native interaction path for a currently selected ground pickup.
 local UE = require('UEHelpers')
-local enabled, queued, failed = true, false, false
+local queued, failed = false, false
 local targetKey, attempts, cooldown = '', 0, 0
 local function log(s) print('[PBZAutoLoot] '..s..'\n') end
 local function valid(o) return o ~= nil and o:IsValid() end
 local function tick()
-    if not enabled or failed then return end
+    if failed then return end
     local pc = UE.GetPlayerController()
     if not valid(pc) or not valid(pc.Pawn) then return end
     local p = pc.Pawn
@@ -42,11 +42,5 @@ LoopAsync(250,function()
     queued=true
     ExecuteInGameThread(function() queued=false; safeTick() end)
 end)
-RegisterKeyBind(Key.F8,function()
-    ExecuteInGameThread(function()
-        enabled=not enabled
-        log(enabled and 'ON' or 'OFF')
-    end)
-end)
-log('0.1.0 loaded; ground pickups only; F8 toggles automatic interaction.')
+log('0.1.1 loaded; always on; ground pickups only; no toggle key.')
 return {tick=safeTick}

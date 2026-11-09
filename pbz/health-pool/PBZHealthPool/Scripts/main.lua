@@ -1,4 +1,4 @@
--- PBZ CL-301524_JKS-17219, UE4SS 1195. Runtime-only gourd health pool.
+-- PBZ CL-302256_JKS-17280, UE4SS 1195. Runtime-only gourd health pool.
 local UE = require('UEHelpers')
 local state, queued, stopped = nil, false, false
 local lastError, lastStatus = '', ''
@@ -156,14 +156,17 @@ local function tick()
     end
     if not near(maxHp,target) or count>0 then
         -- All schema/calculation validation precedes any charge mutation.
-        if not valid(pc.CheatManager) then return end
         local oldMaxBase,oldHpBase,oldDisplay=a.Health_Max.BaseValue,a.Health.BaseValue,g.info.DisplayTime
         local ok,err=pcall(function()
             -- Leave GAS's native BaseValue untouched (equipment multipliers use it
             -- when rebuilding stats). Only the runtime CurrentValue is expanded.
             a.Health_Max.CurrentValue=target
-            pc.CheatManager:GM_SetHealth(targetHp)
-            assert(near(a.Health.CurrentValue,targetHp),'native health setter rejected target')
+            -- GM_SetHealth is a silent no-op in CL-302256. Write both health
+            -- values; keep the native maximum BaseValue for equipment rebuilds.
+            a.Health.BaseValue=targetHp
+            a.Health.CurrentValue=targetHp
+            assert(near(a.Health.BaseValue,targetHp) and near(a.Health.CurrentValue,targetHp)
+                and near(a.Health_Max.CurrentValue,target),'health attribute write rejected target')
             if count>0 then
                 g.info:SetCurrentTime(0)
                 g.info:SetDisplayTime(0)
@@ -198,6 +201,6 @@ LoopAsync(250,function()
     queued=true
     ExecuteInGameThread(function() queued=false; safeTick() end)
 end)
-log('0.2.0 loaded; all gourd levels, dynamic capacity and native-length dense HP bar.')
+log('0.2.1 loaded; direct health attributes, all gourd levels and native-length dense HP bar.')
 -- Development verification can stop this instance before restarting the game.
 return {stop=function() stopped=true end, tick=safeTick}

@@ -15,7 +15,7 @@ function print() end
 function LoopAsync(ms,fn) loop=fn end
 function ExecuteInGameThread(fn) fn() end
 Key={F8=119}
-function RegisterKeyBind(key,fn) toggle=fn end
+function RegisterKeyBind() error('always-on auto loot must not register a toggle key') end
 calls=0; paused=false; blocked=false; sequence=false
 loot=obj{class='BP_Rubbish_C',name='loot1',bDestroyed=false,
  ['Not Interact']=false,['Start Interact']=false}
@@ -49,8 +49,7 @@ run("component.FadeInteractActor=nil; pawn.AttributeSetBase.Health.CurrentValue=
 run("pawn.AttributeSetBase.Health.CurrentValue=100; loot.bDestroyed=true", 0)
 run("loot.bDestroyed=false; loot['Not Interact']=true", 0)
 run("loot['Not Interact']=false; loot['Start Interact']=true", 0)
-run("loot['Start Interact']=false; toggle()", 0)
-run("toggle()", 1)
+run("loot['Start Interact']=false", 1)
 for _ in range(100):
     tick()
 assert lua.globals().calls == 3, 'retry cap must prevent duplicate request loops'
@@ -58,4 +57,4 @@ run('component.CurrentInteractActor=nil', 3)
 run("loot.name='loot2'; component.CurrentInteractActor=loot", 4)
 run("pawn.PBZInteract={IsValid=function() error('changed interface') end}", 4)
 run('pawn.PBZInteract=component', 4)  # error disables further writes
-print('PASS: allowlist, pause/death/blockers, toggle, retry cap, target change, fail-closed')
+print('PASS: always on without keybinds, allowlist, pause/death/blockers, retry cap, target change, fail-closed')

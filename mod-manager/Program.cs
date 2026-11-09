@@ -34,6 +34,33 @@ public sealed class Change {
 public sealed class Settings {
     public string EldenRing {get;set;} public string Sekiro {get;set;}
 }
+// Settings follow the project name. Read legacy settings until the user next
+// saves a directory choice; do not rewrite or remove the old file on startup.
+public sealed class SettingsStore {
+    readonly string currentPath, legacyPath;
+    public SettingsStore(string localAppData) {
+        currentPath=Path.Combine(localAppData,"GameModLab","settings.json");
+        legacyPath=Path.Combine(localAppData,"FromSoftwareModLab","settings.json");
+    }
+    public Settings Load(Settings defaults) {
+        foreach(string path in new[]{currentPath,legacyPath}) {
+            try {
+                if(!File.Exists(path))continue;
+                var value=new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path));
+                if(value==null || (String.IsNullOrWhiteSpace(value.EldenRing)&&String.IsNullOrWhiteSpace(value.Sekiro)))continue;
+                return new Settings {
+                    EldenRing=String.IsNullOrWhiteSpace(value.EldenRing)?defaults.EldenRing:value.EldenRing,
+                    Sekiro=String.IsNullOrWhiteSpace(value.Sekiro)?defaults.Sekiro:value.Sekiro
+                };
+            } catch { /* A malformed or unreadable file does not hide a valid older one. */ }
+        }
+        return new Settings {EldenRing=defaults.EldenRing,Sekiro=defaults.Sekiro};
+    }
+    public void Save(Settings settings) {
+        Directory.CreateDirectory(Path.GetDirectoryName(currentPath));
+        File.WriteAllText(currentPath,new JavaScriptSerializer().Serialize(settings),Encoding.UTF8);
+    }
+}
 public static class Catalog {
     public static readonly List<Feature> All = new List<Feature> {
         new Feature("CrimsonPool","er","红瓶生命池","把红瓶治疗额度转为生命值","坐赐福等恢复节点，将实际红瓶治疗量兑换为最大与当前 HP。蓝瓶和灵药不参与；保留受伤比例与血条维护。停用后坐赐福正常补瓶。","0.1.4：本机生命值与血条数据已核验；其他装备组合待专项验证。","mods\\CrimsonPool.dll","CrimsonPool.ini"),
@@ -206,17 +233,16 @@ public sealed class Backend {
 }
 public sealed class Dashboard : Form {
     static readonly Color Background=Color.FromArgb(19,23,29), Surface=Color.FromArgb(28,34,42), Ink=Color.FromArgb(232,235,239), Muted=Color.FromArgb(155,166,181), Accent=Color.FromArgb(211,178,108);
-    readonly string settingsPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"FromSoftwareModLab","settings.json");
+    readonly SettingsStore settingsStore=new SettingsStore(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
     Settings settings;string game="er";Backend backend;bool loading;
     DataGridView grid;TextBox path;Label subtitle,stats,notice,detailTitle,detailText,evidence,pending;Button apply,filter;int filterIndex;TextBox search;
     Dictionary<Feature,State> states=new Dictionary<Feature,State>();Dictionary<Feature,bool> desired=new Dictionary<Feature,bool>();
     public Dashboard() {
-        settings=new Settings {EldenRing=@"D:\SteamLibrary\steamapps\common\ELDEN RING\Game",Sekiro=@"D:\SteamLibrary\steamapps\common\Sekiro"};
-        try{if(File.Exists(settingsPath))settings=new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(settingsPath));}catch{}
-        Text="FromSoftware Mod Lab · 预览与配置";ClientSize=new Size(1180,880);MinimumSize=new Size(1120,860);StartPosition=FormStartPosition.CenterScreen;
+        settings=settingsStore.Load(new Settings {EldenRing=@"D:\SteamLibrary\steamapps\common\ELDEN RING\Game",Sekiro=@"D:\SteamLibrary\steamapps\common\Sekiro"});
+        Text="Game Mod Lab · 预览与配置";ClientSize=new Size(1180,880);MinimumSize=new Size(1120,860);StartPosition=FormStartPosition.CenterScreen;
         BackColor=Background;ForeColor=Ink;Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
         var sidebar=new Panel {Dock=DockStyle.Left,Width=190,BackColor=Surface};Controls.Add(sidebar);
-        AddLabel(sidebar,"MOD LAB",20,28,155,30,18,Accent);AddLabel(sidebar,"预览与配置",20,67,155,30,11,Muted);
+        AddLabel(sidebar,"GAME MOD LAB",20,28,155,30,11,Accent);AddLabel(sidebar,"预览与配置",20,67,155,30,11,Muted);
         var er=ButtonAt(sidebar,"艾尔登法环",16,145,158,48);er.Click+=delegate{Switch("er");};
         var sekiro=ButtonAt(sidebar,"只狼",16,205,158,48);sekiro.Click+=delegate{Switch("sekiro");};
         AddLabel(sidebar,"独立配置入口\r\n\r\n游戏关闭时应用\r\n下次启动生效",20,320,155,130,10,Muted);
@@ -260,7 +286,7 @@ public sealed class Dashboard : Form {
     Label AddLabel(Control parent,string text,int x,int y,int w,int h,int size,Color color){var label=new Label {Text=text,Left=x,Top=y,Width=w,Height=h,ForeColor=color,Font=new Font("Microsoft YaHei UI",size),BackColor=Color.Transparent};parent.Controls.Add(label);return label;}
     Button ButtonAt(Control parent,string text,int x,int y,int w,int h){var button=new Button {Text=text,Left=x,Top=y,Width=w,Height=h,FlatStyle=FlatStyle.Flat,BackColor=Surface,ForeColor=Ink,Cursor=Cursors.Hand};button.FlatAppearance.BorderColor=Color.FromArgb(65,74,87);parent.Controls.Add(button);return button;}
     void Try(Action action){try{action();}catch(Exception ex){MessageBox.Show(this,ex.Message,"未能应用",MessageBoxButtons.OK,MessageBoxIcon.Information);RefreshData(false);}}
-    void SaveSettings(){Directory.CreateDirectory(Path.GetDirectoryName(settingsPath));File.WriteAllText(settingsPath,new JavaScriptSerializer().Serialize(settings),Encoding.UTF8);}
+    void SaveSettings(){settingsStore.Save(settings);}
     void Switch(string next){if(game==next)return;if(desired.Count>0){MessageBox.Show(this,"先应用更改，或点刷新放弃勾选，再切换游戏。","尚有待应用更改");return;}game=next;search.Text="";filterIndex=0;filter.Text="全部功能  ▾";RefreshData();}
     void RefreshData(){RefreshData(true);}
     void RefreshData(bool reset){if(reset)desired.Clear();backend=new Backend(game=="er"?settings.EldenRing:settings.Sekiro,game=="er"?"eldenring":"sekiro");path.Text=backend.Root;states.Clear();foreach(var f in Catalog.All.Where(f=>f.Game==game))states[f]=backend.Inspect(f);subtitle.Text=(game=="er"?"艾尔登法环":"只狼")+"  /  已有功能与当前配置  /  以实际文件为准";stats.Text=String.Format("{0} 个功能     {1} 已开启     {2} 已关闭     {3} 不可配置",states.Count,states.Values.Count(s=>s.Available&&s.Enabled),states.Values.Count(s=>s.Available&&!s.Enabled),states.Values.Count(s=>!s.Available));Populate();UpdatePending();}
@@ -304,6 +330,17 @@ public static class Tests {
     public static int Run(string report) {
         string root=Path.Combine(Path.GetTempPath(),"modlab-test-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
         try {
+            string configRoot=Path.Combine(root,"config");var store=new SettingsStore(configRoot);
+            var defaults=new Settings {EldenRing="default-er",Sekiro="default-sekiro"};
+            Check(store.Load(defaults).EldenRing=="default-er","settings defaults");
+            string legacy=Path.Combine(configRoot,"FromSoftwareModLab","settings.json"),current=Path.Combine(configRoot,"GameModLab","settings.json");
+            Directory.CreateDirectory(Path.GetDirectoryName(legacy));File.WriteAllText(legacy,"{\"EldenRing\":\"old-er\",\"Sekiro\":\"old-sekiro\"}");
+            Check(store.Load(defaults).EldenRing=="old-er" && !File.Exists(current),"legacy settings read without migration write");
+            store.Save(new Settings {EldenRing="new-er",Sekiro="new-sekiro"});
+            Check(store.Load(defaults).EldenRing=="new-er" && File.ReadAllText(legacy).Contains("old-er"),"new settings take precedence and preserve legacy");
+            File.WriteAllText(current,"{broken");Check(store.Load(defaults).Sekiro=="old-sekiro","invalid new settings fall back to legacy");
+            File.WriteAllText(current,"{\"EldenRing\":\"partial-er\"}");var partial=store.Load(defaults);
+            Check(partial.EldenRing=="partial-er" && partial.Sekiro=="default-sekiro","partial settings use defaults");
             File.WriteAllText(Path.Combine(root,"eldenring.exe"),"fixture");Directory.CreateDirectory(Path.Combine(root,"mods"));File.WriteAllText(Path.Combine(root,"mods","CrimsonPool.dll"),"binary");
             File.WriteAllText(Path.Combine(root,"CrimsonPool.ini"),";keep\r\n[CrimsonPool]\r\nEnabled=1\r\nOther=42\r\n[Separate]\r\nValue=8\r\n");
             var backend=new Backend(root,"eldenring");backend.Running=delegate{return false;};var crimson=Catalog.All.First(f=>f.Id=="CrimsonPool");

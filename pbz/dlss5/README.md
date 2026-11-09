@@ -4,7 +4,7 @@
 
 安装位置：`D:/SteamLibrary/steamapps/common/PBZ/platform/steam`。未替换原生 DLSS、游戏 EXE、pak 或 UE4SS 的 dwmapi.dll。
 
-备份和组件 SHA256：`D:/Code/fromsoftware-mod-lab/backups/PBZ-dlss5-20261101-231850`，包含安装前 Config、SaveGames 和 manifest.json。
+备份和组件 SHA256：[`backups/PBZ-dlss5-20261101-231850`](../../backups/PBZ-dlss5-20261101-231850)，包含安装前 Config、SaveGames 和 manifest.json。
 
 Home 打开 ReShade，F6 切换神经渲染，F5 截图（沿用现有配置）。游戏应使用 DLSS；动态分辨率当前已关闭。神经渲染额外消耗 GPU 性能。
 

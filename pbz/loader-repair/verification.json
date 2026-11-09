@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-07",
+  "gameBuild": "CL-302256_JKS-17280",
+  "ue4ss": "3.0.1-1217-g4fb9b615",
+  "proxyVersion": "0.1.1",
+  "proxySha256": "99F8BD82F5A4B730525CF4784ECDDE6BC80017D62FBA2B124EC44BF8932B247C",
+  "scanThreads": 1,
+  "rayonThreads": 1,
+  "loaderDelayMs": 10000,
+  "newLoaderOnly": "failed on 3rd launch",
+  "delayOnly": "failed on 2nd launch",
+  "singleThreadStartsPassed": 3,
+  "saveLoadVerified": true,
+  "heyboxLocationDllRemoved": true,
+  "backup": "D:\\Code\\game-mod-lab\\backups\\PBZ-loader-crash-20261107-212751",
+  "limitation": "Finite successful launches do not prove permanent elimination of an intermittent fault."
+}

@@ -1,11 +1,12 @@
 {
-  "version": "0.2.0",
-  "gameVersion": "CL-301524_JKS-17219",
+  "version": "0.2.1",
+  "gameVersion": "CL-302256_JKS-17280",
+  "steamBuild": "26367565",
   "ue4ss": "v3.0.1-1195-g1ceefac8",
-  "checkedAt": "2026-11-01 Asia/Shanghai",
+  "checkedAt": "2026-11-04 Asia/Shanghai",
   "nativeBaseHP": 850,
-  "originalMaxHP": 892.5,
-  "resultMaxHP": 1963.5,
+  "originalMaxHP": 1122,
+  "resultMaxHP": 2468.4,
   "charges": 0,
   "nativeHealingRatioByLevel": [
     0.4,
@@ -25,19 +26,20 @@
     0.6,
     0.65
   ],
-  "allLevelsRuntimeTest": "PASS: temporary levels 0..6 restored after test",
-  "capacityRuntimeTest": "PASS: 3 -> 5, restored afterwards",
-  "damagePreservationTest": "PASS: 200 missing HP preserved through all upgrades and capacity increase",
-  "nativeBarWidth": 279.11924756139,
-  "expandedBarWidth": 279.11924917844,
-  "nativeHalfHealthShaderFill": 0.52419662475586,
-  "expandedHalfHealthShaderFill": 0.52419662475586,
-  "regressionTests": "PASS",
-  "finalScriptSHA256": "01A4E7AE43CE003D6CDB1CCECB89E05F28E39CAEB0F071E7F812784A7189CCE7",
+  "rootCause": "GM_SetHealth is callable but leaves HP unchanged; confirmed by decrement and increment probes",
+  "fix": "Write reflected Health.BaseValue and Health.CurrentValue; preserve Health_Max.BaseValue and native UI callbacks",
+  "nativeDamageTest": "PASS: native GameplayEffect -200 => 2268.4/2468.4; stable across polls",
+  "allLevelsRuntimeTest": "PASS: levels 0..6 preserve 200 missing HP; original level restored",
+  "capacityRuntimeTest": "PASS: 3 -> 5 preserves 200 missing HP; original capacity restored",
+  "nativeRebuildRuntimeTest": "PASS: simulated native maximum rebuild and clamp preserves 200 missing HP",
+  "refillRuntimeTest": "PASS: simulated charge refill -> 2468.4/2468.4; repeated ticks do not stack",
+  "barWidthThroughUpgrades": 333.33138637742,
+  "regressionTests": "PASS: silent no-op GM and absent CheatManager; conversion, damage, refill, death, tutorial, rebuild, upgrades, rollback, HUD",
+  "finalScriptSHA256": "ECD9521F005F1D9A243F0D928AC8B8A86F9629FC318DE4326B2B315896E5AE57",
   "freshProcessLoadVerified": true,
   "limitations": [
-    "Actual combat death and cross-map travel not specifically tested"
+    "Gameplay logs confirm production conversion and damage; exact real-world death/teleport scenarios were not separately controlled"
   ],
-  "nativeRebuildRegression": "PASS: delayed equipment clamp restores reserve; preserves existing and additional damage",
-  "nativeRebuildRuntime": "PASS: fresh load 850 -> 1870; delayed accessory rebuild 892.5 -> 1963.5, full HP retained"
+  "runtimeEvidence": "D:\\Code\\game-mod-lab\\backups\\PBZ-health-pool-fix-20261104\\runtime-regression.log",
+  "productionSessionEvidence": "2026-11-04 22:22 process: fresh load conversion, live damage and repeated replenishment observed through 23:48; no PBZHealthPool errors"
 }

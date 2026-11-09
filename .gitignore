@@ -1,4 +1,7 @@
 build/
+# Local save backups and diagnostic logs can contain game data and identifiers.
+/backups/
+/logs/
 bin/
 obj/
 *.obj
